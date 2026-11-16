@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<title>城市巡航：台灣街頭任務</title>
+<style>
+:root{--cyan:#20e7ff;--gold:#ffbd55;--green:#36f0a0;--red:#ff4d65;--glass:rgba(10,15,22,.78)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820;color:#fff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.panel{background:var(--glass);border:1px solid rgba(255,255,255,.22);box-shadow:0 5px 22px #0007;backdrop-filter:blur(7px)}
+.top{display:flex;gap:9px;align-items:stretch;height:86px}
+.brand{width:92px;display:flex;align-items:center;justify-content:center;border:3px solid var(--cyan);background:rgba(0,20,28,.8);font-weight:900;font-size:22px;letter-spacing:2px;text-shadow:0 0 12px var(--cyan)}
+.wallet{flex:1;padding:10px 14px;border-left:6px solid var(--gold);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.wallet div{display:flex;justify-content:space-between;align-items:center;color:#ddd;font-weight:700}
+.wallet strong{font-size:22px;color:var(--gold);text-shadow:0 0 12px #ffad37}
+.wallet .rep{color:var(--cyan);font-size:19px}
+.rightTop{width:78px;display:flex;flex-direction:column;gap:7px}
+#radar{width:78px;height:78px;border-radius:50%;border:5px solid #f47716;background:#101b24}
+#pause{pointer-events:auto;flex:1;border:2px solid #aaa;background:#252a31;color:white;font-size:22px}
+.mission{position:absolute;top:105px;left:12px;width:min(72%,520px);height:112px;padding:9px 12px;border-left:6px solid var(--gold)}
+.mission .tag{font-size:13px;color:var(--gold);font-weight:800}
+#missionText{font-size:18px;line-height:1.35;font-weight:800;margin-top:4px}
+#missionSub{font-size:12px;color:#b9eaf0;margin-top:3px}
+#speed{position:absolute;left:12px;bottom:190px;padding:8px 13px;width:150px;border-radius:10px}
+#speed .num{font-size:48px;line-height:1;font-weight:900;font-style:italic;text-shadow:0 0 10px var(--cyan)}
+#speed small{font-size:13px;color:#ddd}
+#speed .bar{height:7px;background:#333;margin-top:8px}
+#speedFill{height:100%;width:0;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+#controls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:12px;right:12px;height:160px;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.steer{pointer-events:auto;display:flex;align-items:center;gap:8px}
+.ctrl{border:2px solid rgba(32,231,255,.7);background:rgba(0,20,28,.52);color:#b9f8ff;font-size:30px;font-weight:900;width:58px;height:65px;border-radius:14px;touch-action:none}
+.ctrl:active,.pedal:active{filter:brightness(1.7);transform:scale(.97)}
+#steerCenter{width:76px;height:76px;border-radius:50%;border:5px solid rgba(32,231,255,.5);background:rgba(30,80,90,.3)}
+.pedals{pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;width:46%;height:100%}
+.pedal{border:3px solid var(--green);background:rgba(0,30,22,.42);color:var(--green);font-size:22px;font-weight:900;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%,0 12%)}
+#brake{border-color:var(--red);color:var(--red)}
+#hand{position:absolute;right:14px;bottom:190px;width:104px;height:75px;pointer-events:auto;border:3px solid var(--gold);background:#211b15b8;color:var(--gold);font-size:21px;font-weight:900}
+#toast{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;border:2px solid var(--green);background:#061c18e8;color:#baffdc;font-weight:900;font-size:20px;text-align:center;opacity:0;transition:opacity .25s;max-width:85%;text-shadow:0 0 10px #27ffad}
+#dialog{pointer-events:auto;position:absolute;left:0;right:0;top:27%;padding:18px 16px;background:rgba(5,8,12,.88);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);text-align:center}
+#dialog h1{margin:0 0 7px;font-size:25px;color:var(--gold)}
+#dialog p{margin:5px 0 15px;color:#ddd;font-size:14px;line-height:1.5}
+.actions{display:flex;gap:10px}
+.actions button{flex:1;min-height:48px;background:#20252d;border:1px solid #aaa;color:#fff;font-size:17px;font-weight:800}
+.actions .primary{border:2px solid var(--gold);color:var(--gold)}
+#help{position:absolute;right:12px;top:105px;font-size:11px;color:#d7e7ed;text-align:right;text-shadow:0 1px 4px #000}
+#routePanel{position:absolute;top:225px;left:12px;right:12px;max-width:520px;padding:6px;display:flex;gap:5px;align-items:center;pointer-events:auto;flex-wrap:wrap}
+#destination{min-width:0;flex:1;height:32px;background:#101820;color:white;border:1px solid #8aa0a8;padding:5px 8px;font-size:13px}
+#buildRoute{height:32px;padding:0 9px;background:#153b40;border:1px solid var(--cyan);color:#baf8ff;font-weight:800;font-size:12px}
+#routeInfo{width:100%;font-size:10px;color:#c5dce0;padding-left:4px}
+#raceRank{position:absolute;top:105px;right:12px;padding:7px 10px;font-size:13px;color:#fff;pointer-events:none}
+#raceRank b{color:var(--gold);font-size:17px}
+#progress{position:absolute;left:12px;right:12px;top:294px;height:5px;background:#ffffff35}
+#progressFill{height:100%;width:0;background:var(--green);box-shadow:0 0 8px var(--green)}
+#pauseLayer{pointer-events:auto;position:absolute;inset:0;background:#05090dcc;display:none;align-items:center;justify-content:center;text-align:center}
+#pauseLayer .box{padding:25px;width:min(86%,360px)}
+#pauseLayer h2{color:var(--gold);font-size:28px;margin:0 0 12px}
+#pauseLayer button{pointer-events:auto;margin-top:8px;width:100%;padding:13px;background:#202a33;border:1px solid var(--cyan);color:white;font-size:18px}
+#badge{position:absolute;right:18px;top:220px;background:#ff3377;border-radius:30px;padding:3px 12px;font-weight:900;display:none}
+@media(min-width:700px){#ui{max-width:900px;left:50%;transform:translateX(-50%);width:100%}.mission{top:112px}.top{height:92px}.rightTop{width:90px}#radar{width:90px;height:90px}#controls{height:170px}.pedals{width:36%}}
+@media(max-height:650px){#routePanel{top:184px}#routePanel{right:12px}#raceRank{top:82px}#progress{top:250px}.top{height:68px}.brand{font-size:17px}.mission{top:82px;height:92px}#missionText{font-size:15px}#progress{top:183px}#speed{bottom:150px}#hand{bottom:150px}#controls{height:125px}.ctrl{height:52px}#steerCenter{width:62px;height:62px}.pedal{font-size:18px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui">
+  <div class="top">
+    <div class="brand">街頭<br>巡航</div>
+    <div class="wallet panel"><div>資金 <strong id="money">NT$30,000</strong></div><div>聲望 <strong class="rep" id="rep">0</strong></div></div>
+    <div class="rightTop"><canvas id="radar" width="156" height="156"></canvas><button id="pause" class="panel">Ⅱ</button></div>
+  </div>
+  <div class="mission panel"><div class="tag">📍 今日任務｜城市探索</div><div id="missionText">沿著空曠街道自由駕駛，欣賞城市街景</div><div id="missionSub">道路不生成其他車輛與收集物，專心享受駕駛</div></div>
+  <div id="help">WASD / 方向鍵<br>手機：左右轉向・油門・煞車</div>
+  <div id="routePanel" class="panel">
+    <input id="destination" type="text" placeholder="輸入終點地名，例如：高雄車站" />
+    <button id="buildRoute">定位並建立真實賽道</button>
+    <div id="routeInfo">道路資料 © OpenStreetMap contributors／OSRM・需允許 GPS 定位</div>
+  </div>
+  <div id="raceRank" class="panel">排名：<b id="rankText">—</b>　對手：<b id="rivalText">0</b></div>
+  <div id="progress"><div id="progressFill"></div></div>
+  <div id="speed" class="panel"><small>km/h</small><div class="num" id="speedNum">0</div><div class="bar"><div id="speedFill"></div></div></div>
+  <button id="hand">手煞</button>
+  <div id="controls">
+    <div class="steer"><button class="ctrl" data-steer="-1">‹</button><button class="ctrl" id="steerCenter">●</button><button class="ctrl" data-steer="1">›</button></div>
+    <div class="pedals"><button class="pedal" id="brake">煞車</button><button class="pedal" id="gas">油門</button></div>
+  </div>
+  <div id="toast"></div>
+  <div id="dialog">
+    <h1>🏁 城市巡航：台灣街頭任務</h1>
+    <p>駕駛你的座車穿梭城市街道，完成導航任務、避開車流並累積資金。<br>支援手機觸控與電腦鍵盤，進度會保存在本機。</p>
+    <div class="actions"><button class="primary" id="start">開始引擎</button><button id="reset">重新開始</button></div>
+  </div>
+  <div id="badge">任務提示</div>
+  <div id="pauseLayer"><div class="box panel"><h2>已暫停</h2><p>休息一下，準備好再出發。</p><button id="resume">繼續駕駛</button><button id="restart">重新開始旅程</button></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const canvas=$('game'), radar=$('radar');
+let scene,camera,renderer,player,clock,roadMarks=[],worldItems=[],traffic=[],coins=[],baseRoad=[];
+let running=false,paused=false,started=false, speed=0, steer=0, x=0, distance=0, money=30000, reputation=0, hand=false;
+let keys={},touch={gas:false,brake:false},lastSpawn=0,toastTimer=0,missionIndex=0;
+let routeActive=false,routePoints=[],routeLength=0,raceProgress=0,rivals=[],routeObjects=[],playerLateral=0,raceFinished=false;
+const missions=[
+ ['前往城市探索區','沿著道路前進，完成第一段巡航'],
+ ['安全通過街區','避開車流，累積 500 公尺里程'],
+ ['自由巡航','探索街區，持續累積巡航里程'],
+ ['完成城市巡航','持續探索，解鎖下一段旅程']
+];
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1900)}
+function mat(color,rough=.8){return new THREE.MeshStandardMaterial({color,roughness:rough})}
+function box(w,h,d,m,x=0,y=0,z=0){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o}
+function init(){
+ if(!window.THREE){$('missionText').textContent='3D 引擎載入失敗，請連線後重新整理';return}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xb8c7ce);scene.fog=new THREE.Fog(0xb8c7ce,35,150);
+ camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,250);camera.position.set(0,5.2,10.5);camera.lookAt(0,1,-5);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene.add(new THREE.HemisphereLight(0xeaf6ff,0x6b6258,2.1));
+ let sun=new THREE.DirectionalLight(0xfff1d6,2.4);sun.position.set(-8,18,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const road=box(15,.18,220,mat(0x34383c),0,-.16,-85);scene.add(road);baseRoad.push(road);
+ const sidewalkMat=mat(0xaaa6a0), curb=mat(0x9b5141), line=mat(0xd9d2ad), grass=mat(0x657e55);
+ for(let side of [-1,1]){
+   let walk=box(3,.2,220,sidewalkMat,side*9,-.08,-85);scene.add(walk);baseRoad.push(walk);
+   let curbObj=box(.28,.25,220,mat(0x8e6252),side*7.55,-.02,-85);scene.add(curbObj);baseRoad.push(curbObj);
+   let lawn=box(9,.15,220,grass,side*15,-.2,-85);scene.add(lawn);baseRoad.push(lawn);
+ }
+ // Road edge and dashed center lines
+ for(let z=-190;z<15;z+=7){let dash=box(.13,.025,3.5,mat(0xe5d7a3),0,-.055,z);scene.add(dash);roadMarks.push(dash);baseRoad.push(dash)}
+ for(let side of [-1,1]){let edge=box(.11,.025,210,mat(0xd9d9d2),side*6.8,-.05,-85);scene.add(edge);baseRoad.push(edge)}
+ // Buildings and street trees
+ const colors=[0xb7b1a5,0x9daab0,0xc2b6a4,0x9c9b91,0xd0c7b7,0x8e9d9d];
+ for(let side of [-1,1]){
+  for(let i=0;i<28;i++){
+   let z=-i*7.5-5, h=5+Math.random()*12,w=3+Math.random()*4;
+   let b=box(w,h,4,mat(colors[Math.floor(Math.random()*colors.length)]),side*(10+w/2),h/2-.05,z);
+   scene.add(b);worldItems.push({obj:b,kind:'building',side,baseZ:z});
+   let facade=box(w*.85,.3,.08,mat([0x8e5744,0x526d79,0x806b50][i%3]),b.position.x,h*.25,z-2.05);scene.add(facade);worldItems.push({obj:facade,kind:'facade',baseZ:z});
+   if(i%2===0){
+    let trunk=box(.28,2.2,.28,mat(0x604832),side*7.9,1.05,z-2);scene.add(trunk);
+    let crown=new THREE.Mesh(new THREE.SphereGeometry(1.35,8,7),mat(0x47734b));crown.position.set(side*7.9,3,z-2);crown.castShadow=true;scene.add(crown);
+    worldItems.push({obj:trunk,kind:'tree',baseZ:z-2,side});worldItems.push({obj:crown,kind:'treeTop',baseZ:z-2,side});
+   }
+  }
+ }
+ // player car group
+ player=new THREE.Group();
+ const body=box(1.9,.62,3.6,mat(0xe9e9e6),0,.72,0);player.add(body);
+ const cabin=box(1.48,.72,1.7,mat(0x182b3d,.35),0,1.35,-.25);player.add(cabin);
+ const hood=box(1.65,.12,.9,mat(0xf7f7f4),0,1.08,1.18);player.add(hood);
+ for(let sx of [-1,1])for(let sz of [-1,1]){
+  let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,16),mat(0x151719));wheel.rotation.z=Math.PI/2;wheel.position.set(sx*.98,.42,sz*1.12);player.add(wheel);
+ }
+ let bumper=box(1.8,.18,.15,mat(0x25282b),0,.48,1.82);player.add(bumper);
+ player.position.set(0,0,3);scene.add(player);
+ // 純街景模式：道路不生成其他車輛，也不生成金色收集圈。
+ clock=new THREE.Clock();window.addEventListener('resize',resize);animate();
+}
+function spawnTraffic(z){
+ const g=new THREE.Group(),c=[0x287caa,0x9c3634,0xd7c7a1,0x343b45,0xeeeeea][Math.floor(Math.random()*5)];
+ g.add(box(1.8,.62,3.4,mat(c),0,.68,0));g.add(box(1.35,.62,1.55,mat(0x1d2c3a,.35),0,1.25,-.2));
+ for(let sx of [-1,1])for(let sz of [-1,1]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,12),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(sx*.91,.35,sz*1.05);g.add(w)}
+ g.position.set([-4.5,-1.5,1.5,4.5][Math.floor(Math.random()*4)],0,z);scene.add(g);traffic.push({obj:g,z,lane:g.position.x,passed:false});
+}
+function spawnCoin(z){let g=new THREE.Mesh(new THREE.TorusGeometry(.48,.13,8,18),new THREE.MeshStandardMaterial({color:0xffca36,emissive:0x8a4b00,metalness:.6,roughness:.25}));g.position.set([-4.5,-1.5,1.5,4.5][Math.floor(Math.random()*4)],1.2,z);scene.add(g);coins.push(g)}
+
+function makeCar(color){
+ const g=new THREE.Group();
+ g.add(box(1.9,.62,3.6,mat(color),0,.72,0));
+ g.add(box(1.48,.72,1.7,mat(0x172b3c,.3),0,1.35,-.25));
+ for(let sx of [-1,1])for(let sz of [-1,1]){
+  let w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,14),mat(0x111315));w.rotation.z=Math.PI/2;w.position.set(sx*.98,.42,sz*1.12);g.add(w);
+ }
+ scene.add(g);return g;
+}
+function sampleRoute(meters){
+ if(!routePoints.length)return null;
+ let d=Math.max(0,Math.min(meters,routeLength));
+ let lo=0,hi=routePoints.length-1;
+ while(lo<hi){let mid=(lo+hi)>>1;if(routePoints[mid].d<d)lo=mid+1;else hi=mid}
+ let b=routePoints[lo],a=routePoints[Math.max(0,lo-1)],t=(d-a.d)/Math.max(.001,b.d-a.d);
+ let dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1;
+ return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,tx:dx/len,tz:dz/len};
+}
+function clearRoute(){
+ routeObjects.forEach(o=>scene.remove(o));routeObjects=[];
+ rivals.forEach(r=>scene.remove(r.obj));rivals=[];
+ routeActive=false;routePoints=[];routeLength=0;raceProgress=0;raceFinished=false;
+ baseRoad.forEach(o=>o.visible=true);worldItems.forEach(it=>it.obj.visible=true);
+}
+function installRoute(coords,name){
+ clearRoute();
+ if(coords.length<3)throw new Error('道路資料不足，請更換終點');
+ const origin=coords[0],lat0=origin[1],cos=Math.cos(lat0*Math.PI/180),raw=[{x:0,z:0,d:0}];
+ let total=0,prev=null;
+ coords.forEach((c,i)=>{
+  const x=(c[0]-origin[0])*111320*cos/10,z=-(c[1]-origin[1])*111320/10;
+  if(i){total+=Math.hypot(x-prev.x,z-prev.z)*10;}
+  raw.push({x,z,d:total});prev={x,z};
+ });
+ raw.shift();
+ // 等距取樣，讓道路曲線、碰撞與競速進度一致
+ routeLength=total;routePoints=[raw[0]];
+ for(let d=18;d<total;d+=18){
+  let lo=0;while(lo<raw.length-1&&raw[lo+1].d<d)lo++;
+  let a=raw[lo],b=raw[Math.min(lo+1,raw.length-1)],t=(d-a.d)/Math.max(.001,b.d-a.d);
+  routePoints.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,d});
+ }
+ if(routePoints[routePoints.length-1].d!==total)routePoints.push(raw[raw.length-1]);
+ baseRoad.forEach(o=>o.visible=false);worldItems.forEach(it=>it.obj.visible=false);
+ const verts=[],indices=[];
+ routePoints.forEach((p,i)=>{
+  const a=routePoints[Math.max(0,i-1)],b=routePoints[Math.min(routePoints.length-1,i+1)];
+  let dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
+  verts.push(p.x+nx*7,.0,p.z+nz*7,p.x-nx*7,.0,p.z-nz*7);
+  if(i<routePoints.length-1){let k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}
+ });
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const roadMesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x34383c,roughness:.95,side:THREE.DoubleSide}));roadMesh.position.y=-.12;scene.add(roadMesh);routeObjects.push(roadMesh);
+ // 道路邊線與中心虛線
+ for(let i=0;i<routePoints.length-1;i+=2){
+  const p=routePoints[i],q=routePoints[Math.min(i+1,routePoints.length-1)],a=routePoints[Math.max(0,i-1)],b=routePoints[Math.min(routePoints.length-1,i+1)];
+  let dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
+  for(let side of [-1,1]){
+   const edge=box(.12,.025,Math.hypot(q.x-p.x,q.z-p.z),mat(0xe7e0c8),0,-.04,0);
+   const mx=(p.x+q.x)/2+nx*side*6.65,mz=(p.z+q.z)/2+nz*side*6.65;
+   edge.position.set(mx,-.04,mz);edge.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);scene.add(edge);routeObjects.push(edge);
+  }
+ }
+ // 起終點門
+ const start=box(14,.18,.5,mat(0x25e7ff),routePoints[0].x,.08,routePoints[0].z);scene.add(start);routeObjects.push(start);
+ const finish=box(14,.18,.5,mat(0xffbd55),routePoints[routePoints.length-1].x,.08,routePoints[routePoints.length-1].z);scene.add(finish);routeObjects.push(finish);
+ const colors=[0xe33b4e,0x2c8ed0,0xf2b632,0x8d60c8];
+ rivals=colors.map((c,i)=>({obj:makeCar(c),progress:0,speed:24+i*1.8,lateral:(i%2?2.5:-2.5),name:['紅隼','藍鯊','黃蜂','紫電'][i]}));
+ raceProgress=0;distance=0;playerLateral=0;routeActive=true;raceFinished=false;
+ const first=sampleRoute(0);player.position.set(first.x,0,first.z);camera.position.set(first.x,5.5,first.z+10);camera.lookAt(first.x,1,first.z-6);
+ $('missionText').textContent='真實道路競速：'+name;$('missionSub').textContent='依 OpenStreetMap 路網建立賽道，率先抵達終點！';
+ $('routeInfo').textContent='賽道已建立：'+(routeLength/1000).toFixed(2)+' 公里｜4 位 AI 對手';
+ $('rankText').textContent='第 1 / 5 名';$('rivalText').textContent='4';
+ toast('真實道路賽道建立完成！');
+}
+async function buildRealRoute(){
+ const dest=$('destination').value.trim();
+ if(!dest){toast('請先輸入終點地名');return}
+ const btn=$('buildRoute');btn.disabled=true;btn.textContent='定位中…';
+ try{
+  if(!navigator.geolocation)throw new Error('此瀏覽器不支援 GPS 定位');
+  const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:30000}));
+  $('routeInfo').textContent='正在查詢真實道路…';
+  const geo=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(dest));
+  if(!geo.ok)throw new Error('地名查詢服務暫時無法使用');
+  const places=await geo.json();if(!places.length)throw new Error('找不到這個終點，請輸入更完整的地名');
+  const end=places[0],startLon=pos.coords.longitude,startLat=pos.coords.latitude;
+  const url='https://router.project-osrm.org/route/v1/driving/'+startLon+','+startLat+';'+end.lon+','+end.lat+'?overview=full&geometries=geojson&steps=false';
+  const rr=await fetch(url);if(!rr.ok)throw new Error('道路路線服務暫時無法使用');
+  const data=await rr.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('目前找不到可行駛道路路線');
+  installRoute(data.routes[0].geometry.coordinates,end.display_name.split(',').slice(0,2).join(','));
+ }catch(e){$('routeInfo').textContent='建立失敗：'+(e.message||'請確認定位權限與網路連線');toast('無法建立真實賽道')}
+ finally{btn.disabled=false;btn.textContent='定位並建立真實賽道'}
+}
+function updateRouteRace(dt){
+ const gas=keys.ArrowUp||keys.KeyW||touch.gas,brake=keys.ArrowDown||keys.KeyS||touch.brake;
+ const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD;
+ if(gas)speed=Math.min(42,speed+22*dt);else speed=Math.max(0,speed-4*dt);
+ if(brake)speed=Math.max(0,speed-32*dt);if(hand)speed=Math.max(0,speed-18*dt);
+ playerLateral+=((right?1:0)-(left?1:0))*dt*(2.5+speed*.07);playerLateral*=Math.pow(.985,dt*60);playerLateral=Math.max(-5.1,Math.min(5.1,playerLateral));
+ raceProgress=Math.min(routeLength,raceProgress+Math.max(0,speed*3.2)/3.6*dt);distance=raceProgress;
+ rivals.forEach(r=>{r.progress=Math.min(routeLength,r.progress+r.speed*dt);});
+ const p=sampleRoute(raceProgress);if(p){
+  player.position.set(p.x-p.tz*playerLateral,.02,p.z+p.tx*playerLateral);
+  const yaw=Math.atan2(p.tx,p.tz);player.rotation.y=yaw;player.rotation.z=-(((right?1:0)-(left?1:0))*.06);
+  camera.position.set(player.position.x-p.tx*9,5.4,player.position.z-p.tz*9);
+  camera.lookAt(player.position.x+p.tx*5,.9,player.position.z+p.tz*5);
+ }
+ rivals.forEach(r=>{const q=sampleRoute(r.progress);if(q){r.obj.position.set(q.x-q.tz*r.lateral,.02,q.z+q.tx*r.lateral);r.obj.rotation.y=Math.atan2(q.tx,q.tz)}});
+ const rank=1+rivals.filter(r=>r.progress>raceProgress).length;
+ $('rankText').textContent='第 '+rank+' / 5 名';$('rivalText').textContent='4';
+ $('missionSub').textContent='賽道進度 '+(raceProgress/routeLength*100).toFixed(1)+'%｜對手速度  '+rivals.map(r=>Math.round(r.speed*3.6)).join(' / ')+' km/h';
+ if(raceProgress>=routeLength&&!raceFinished){raceFinished=true;running=false;money+=rank===1?10000:rank===2?6000:3000;reputation+=rank===1?50:rank===2?30:15;updateHUD();$('dialog').style.display='block';$('dialog').querySelector('h1').textContent=rank===1?'🏆 冠軍！':'🏁 競速完成';$('dialog').querySelector('p').innerHTML='最終排名：第 '+rank+' 名 / 5<br>獎金已加入資金。可重新建立賽道再挑戰。';$('start').textContent='再跑一次';}
+ updateHUD();
+}
+
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}
+function animate(){
+ requestAnimationFrame(animate);if(!renderer)return;let dt=Math.min(clock.getDelta(),.04);
+ if(running&&!paused){if(routeActive)updateRouteRace(dt);else update(dt);}
+ renderer.render(scene,camera);drawRadar();
+}
+function update(dt){
+ const gas=keys.ArrowUp||keys.KeyW||touch.gas, brake=keys.ArrowDown||keys.KeyS||touch.brake;
+ const left=keys.ArrowLeft||keys.KeyA, right=keys.ArrowRight||keys.KeyD;
+ let s=steer+(left?-1:0)+(right?1:0);
+ if(gas)speed=Math.min(42,speed+22*dt);else speed=Math.max(0,speed-5*dt);
+ if(brake)speed=Math.max(-8,speed-32*dt);
+ if(hand)speed=Math.max(0,speed-18*dt);
+ x+=s*(.055+speed*.0015)*(hand?1.35:1);x=Math.max(-5.3,Math.min(5.3,x));
+ player.position.x+=(x-player.position.x)*Math.min(1,dt*8);player.rotation.z+=( -s*.075-player.rotation.z)*Math.min(1,dt*5);
+ let flow=speed*dt*.85;distance+=Math.max(0,speed)*dt/3.6;
+ roadMarks.forEach(o=>{o.position.z+=flow*1.7;if(o.position.z>12)o.position.z-=205});
+ worldItems.forEach(it=>{it.obj.position.z+=flow;if(it.obj.position.z>12)it.obj.position.z-=210});
+ // 純街景模式：無其他車輛、無金色收集圈。
+ if(distance>missionIndex*500+500&&missionIndex<3){missionIndex++;toast('任務進度更新！');$('missionText').textContent=missions[missionIndex][0];$('missionSub').textContent=missions[missionIndex][1];money+=1000;reputation+=10;updateHUD()}
+ camera.position.x+=(player.position.x*.35-camera.position.x)*dt*2;camera.lookAt(player.position.x*.2,.8,-5);
+ updateHUD();
+}
+function updateHUD(){
+ $('speedNum').textContent=Math.round(Math.max(0,speed)*3.2);$('speedFill').style.width=Math.min(100,Math.max(0,speed)/42*100)+'%';
+ $('money').textContent='NT$'+money.toLocaleString('en-US');$('rep').textContent=reputation;
+ $('progressFill').style.width=(routeActive?distance/Math.max(1,routeLength)*100:(distance%500)/5)+'%';
+}
+function drawRadar(){
+ let c=radar.getContext('2d'),w=radar.width,h=radar.height;c.clearRect(0,0,w,h);c.fillStyle='#08141b';c.fillRect(0,0,w,h);
+ c.strokeStyle='#60737a';c.lineWidth=3;c.beginPath();c.moveTo(78,0);c.lineTo(78,156);c.moveTo(0,78);c.lineTo(156,78);c.stroke();
+ c.strokeStyle='#a4c4c9';c.lineWidth=4;c.beginPath();c.moveTo(78,145);c.lineTo(78,16);c.stroke();
+ c.fillStyle='#22e9ff';c.beginPath();c.moveTo(78,64);c.lineTo(68,88);c.lineTo(78,82);c.lineTo(88,88);c.closePath();c.fill();
+}
+function start(){if(routeActive&&raceFinished){raceProgress=0;rivals.forEach(r=>r.progress=0);raceFinished=false;speed=0;const p=sampleRoute(0);if(p)player.position.set(p.x,0,p.z);$('dialog').style.display='none';running=true;return}if(!renderer){init();}if(!renderer)return;running=true;paused=false;started=true;$('dialog').style.display='none';$('pauseLayer').style.display='none';clock.getDelta();toast('引擎啟動！安全上路');}
+function resetGame(){speed=0;x=0;distance=0;money=30000;reputation=0;missionIndex=0;if(routeActive){raceProgress=0;raceFinished=false;rivals.forEach(r=>r.progress=0);const p=sampleRoute(0);if(p)player.position.set(p.x,0,p.z)}else{traffic.forEach((t,i)=>{t.obj.position.z=-35-i*28;t.obj.position.x=t.lane});coins.forEach((c,i)=>{c.position.z=-22-i*18});$('missionText').textContent=missions[0][0];$('missionSub').textContent=missions[0][1]}$('dialog').querySelector('h1').textContent='🏁 城市巡航：台灣街頭任務';$('dialog').querySelector('p').innerHTML='駕駛你的座車穿梭城市街道，完成導航任務、避開車流並累積資金。<br>支援手機觸控與電腦鍵盤，進度會保存在本機。';$('start').textContent='開始引擎';updateHUD();toast('旅程已重新設定')}
+function pause(){if(!started)return;paused=!paused;$('pauseLayer').style.display=paused?'flex':'none';$('pause').textContent=paused?'▶':'Ⅱ'}
+$('buildRoute').onclick=buildRealRoute;$('start').onclick=start;$('reset').onclick=()=>{resetGame();start()};$('pause').onclick=pause;$('resume').onclick=pause;$('restart').onclick=()=>{resetGame();paused=false;running=true;$('pauseLayer').style.display='none';$('pause').textContent='Ⅱ'};
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space')hand=true;if(e.code==='KeyP')pause()});
+window.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')hand=false});
+function hold(el,down,up){el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);down()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();up()}))}
+hold($('gas'),()=>touch.gas=true,()=>touch.gas=false);hold($('brake'),()=>touch.brake=true,()=>touch.brake=false);
+document.querySelectorAll('[data-steer]').forEach(b=>hold(b,()=>steer=Number(b.dataset.steer),()=>steer=0));
+hold($('steerCenter'),()=>{},()=>steer=0);hold($('hand'),()=>hand=true,()=>hand=false);
+init();
+})();
+</script>
+</body>
+</html>
