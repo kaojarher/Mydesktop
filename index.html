@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<!-- saved from url=(0038)https://kaojarher.github.io/Mydesktop/ -->
-<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html><!-- saved from url=(0038)https://kaojarher.github.io/Mydesktop/ --><html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Mydesktop應用桌面V0</title>
@@ -18,7 +16,7 @@
         * {
             box-sizing: border-box;
             font-family: system-ui, "Segoe UI", "Tahoma", "Helvetica Neue", sans-serif;
-            user-select: none;
+            -webkit-user-select:none;user-select:none;
         }
         body, html {
             margin: 0;
@@ -134,7 +132,7 @@
         }
         body.mac-theme .window {
             background: rgba(245, 245, 247, 0.95);
-            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
             border: 1px solid rgba(255,255,255,0.6);
             border-radius: 12px;
         }
@@ -159,7 +157,7 @@
         }
         body.mac-theme #taskbar {
             background: rgba(255,255,255,0.75);
-            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
             border-top: 1px solid rgba(0,0,0,0.1);
             padding: 0 20px;
         }
@@ -232,7 +230,7 @@
             grid-template-rows: 1fr 1fr;
             gap: 3px;
             padding: 4px;
-            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
             transition: transform 0.1s;
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
@@ -273,7 +271,7 @@
             position: fixed;
             z-index: 300;
             background: rgba(30,30,40,0.88);
-            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
             border-radius: 20px;
             padding: 20px;
             box-shadow: 0 12px 40px rgba(0,0,0,0.5);
@@ -331,7 +329,7 @@
             max-width: 72px;
         }
         #groupPopupOverlay {
-            position: fixed; inset: 0; z-index: 299; display: none;
+            position: fixed; top:0;right:0;bottom:0;left:0; z-index: 299; display: none;
         }
 
         /* 開始選單群組 */
@@ -380,25 +378,36 @@
         .group-row span { flex: 2; font-size: 13px; display: flex; align-items: center; gap: 8px; }
         .group-row button { margin: 0 3px; padding: 2px 8px; font-size: 12px; }
     </style>
-</head>
+<style>
+/* iOS 9 相容 */
+button{-webkit-appearance:none}
+.icon,.icon-group{margin:0 20px 20px 0}
+.quick-launch>*{margin-right:6px}
+.repo-list{display:block}.repo-item{display:inline-block;vertical-align:top;width:140px;margin:0 8px 8px 0}
+.group-folder{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:space-between;align-content:space-between;-webkit-justify-content:space-between;justify-content:space-between}
+.group-preview-icon{width:23px;height:23px}
+#groupPopup .popup-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}#groupPopup .popup-item{width:33%}
+.shortcut-row span>*,.start-group-header>*,.emoji-picker>*{margin-right:8px}
+.icon img{-webkit-filter:drop-shadow(1px 1px 2px rgba(0,0,0,0.3))}
+</style></head>
 <body class="xp-theme" style="background-image: url(&quot;https://images.pexels.com/photos/388415/pexels-photo-388415.jpeg&quot;); background-size: cover; background-position: center center;">
 
 <div id="desktop">
-    <div class="desktop-icons-container" id="iconsContainer"><div class="icon-group"><div class="group-folder"><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/9255645.png" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/4248142.png" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon" style="font-size:13px;">📑</div><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/17588666.png" onerror="this.style.display=&#39;none&#39;"></div></div><span>生產力工具</span></div><div class="icon-group"><div class="group-folder"><div class="group-preview-icon" style="font-size:13px;">🧘</div><div class="group-preview-icon" style="font-size:13px;">🛩</div><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/110527_90_sldfy000.jpg" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon" style="font-size:13px;">🌁</div></div><span>休閒娛樂</span></div><div class="icon-group"><div class="group-folder"><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/instant-camera-polaroid-corporation-icon-png-favpng-LZ434LBPmEWP62kVZiYfKSimB.jpg" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon" style="font-size:13px;">🖼️</div><div class="group-preview-icon"></div><div class="group-preview-icon"></div></div><span>影像編修</span></div><div class="icon-group"><div class="group-folder"><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/cute-robot-head-icon-logo-design-illustration-bot-robotic-logo-for-business-design-template-with-futuristic-flat-black-minimalist-style-isolated-on-white-background-vector.jpg" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon"><img src="https://png.pngtree.com/png-vector/20250205/ourlarge/pngtree-ai-icon-png-image_15382528.png" onerror="this.style.display=&#39;none&#39;"></div><div class="group-preview-icon" style="font-size:13px;">😊</div><div class="group-preview-icon"><img src="./Mydesktop應用桌面V0_files/scientist-with-lab-icons_1294240-67530.jpg" onerror="this.style.display=&#39;none&#39;"></div></div><span>人工智慧</span></div><div class="icon" draggable="true" data-index="0"><div class="icon-img" style="font-size:52px; line-height:1;">📁</div><span>我的儲存庫</span></div><div class="icon" draggable="true" data-index="1"><div class="icon-img" style="font-size:52px; line-height:1;">⚙️</div><span>系統設定</span></div><div class="icon" draggable="true" data-index="2"><div class="icon-img" style="font-size:52px; line-height:1;">ℹ️</div><span>關於</span></div><div class="icon" draggable="true" data-index="4"><div class="icon-img" style="font-size:52px; line-height:1;">⚙️</div><span>GITHUB</span></div><div class="icon" draggable="true" data-index="8"><div class="icon-img" style="font-size:52px; line-height:1;">🛰</div><span>ISS國際航空站</span></div><div class="icon" draggable="true" data-index="12"><div class="icon-img"><img src="./Mydesktop應用桌面V0_files/Google_Chrome_icon-icons.com_66794.png" onerror="this.src=&#39;https://cdn-icons-png.flaticon.com/512/1828/1828884.png&#39;"></div><span>瀏覽器</span></div><div class="icon" draggable="true" data-index="13"><div class="icon-img"><img src="./Mydesktop應用桌面V0_files/free-newspaper-news-icon-png-701751694975114q0xwdrzcy0.png" onerror="this.src=&#39;https://cdn-icons-png.flaticon.com/512/1828/1828884.png&#39;"></div><span>NEWS</span></div><div class="icon" draggable="true" data-index="23"><div class="icon-img" style="font-size:52px; line-height:1;">📊</div><span>GitOFFICE</span></div></div>
+    <div class="desktop-icons-container" id="iconsContainer"></div>
 </div>
 
 <!-- GitHub 視窗 -->
 <div id="repo-window" class="window" style="width: 620px; height: 480px; left: 83px; top: 80px; display: none; z-index: 1000;">
-    <div class="window-header"><span>📁 GitHub 倉庫總管</span><div class="window-controls"><button class="close-btn" onclick="closeWindow(&#39;repo-window&#39;)">✖</button></div></div>
+    <div class="window-header"><span>📁 GitHub 倉庫總管</span><div class="window-controls"><button class="close-btn" onclick="closeWindow('repo-window')">✖</button></div></div>
     <div class="window-body">
         <div style="margin-bottom:10px; display:flex; justify-content:space-between;"><span id="currentAccountDisplay">👤 帳號: kaojarher</span><button id="manualSyncBtn">🔄 同步倉庫</button></div>
-        <div class="repo-list" id="repo-list-content"><a href="https://kaojarher.github.io/godeyeview/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>godeyeview</a><a href="https://kaojarher.github.io/Macha/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Macha</a><a href="https://kaojarher.github.io/Mypocast/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Mypocast</a><a href="https://kaojarher.github.io/Sangoliu/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Sangoliu</a><a href="https://kaojarher.github.io/Gitoffice/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Gitoffice</a><a href="https://kaojarher.github.io/Cohabit/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Cohabit</a><a href="https://kaojarher.github.io/Miniconan/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Miniconan</a><a href="https://kaojarher.github.io/Planstudio/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Planstudio</a><a href="https://kaojarher.github.io/Roletool/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Roletool</a><a href="https://kaojarher.github.io/Cookiegame/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Cookiegame</a><a href="https://kaojarher.github.io/Litepdm/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Litepdm</a><a href="https://kaojarher.github.io/voicebridge/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>voicebridge</a><a href="https://kaojarher.github.io/Shenshousango/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Shenshousango</a><a href="https://kaojarher.github.io/Filebox/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Filebox</a><a href="https://kaojarher.github.io/Canvastool/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Canvastool</a><a href="https://kaojarher.github.io/Cityhunter2/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Cityhunter2</a><a href="https://kaojarher.github.io/Yaumon/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Yaumon</a><a href="https://kaojarher.github.io/Gitdesk/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Gitdesk</a><a href="https://kaojarher.github.io/AgentOffice/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>AgentOffice</a><a href="https://kaojarher.github.io/Mydesktop/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Mydesktop</a><a href="https://kaojarher.github.io/LocalChat/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>LocalChat</a><a href="https://kaojarher.github.io/Vtube/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Vtube</a><a href="https://kaojarher.github.io/StockAnalysis/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>StockAnalysis</a><a href="https://kaojarher.github.io/StreamAIAgent/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>StreamAIAgent</a><a href="https://kaojarher.github.io/Littlez/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Littlez</a><a href="https://kaojarher.github.io/minigamma/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>minigamma</a><a href="https://kaojarher.github.io/Minigamma2/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Minigamma2</a><a href="https://kaojarher.github.io/DefMgirl/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>DefMgirl</a><a href="https://kaojarher.github.io/Miniclaude/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Miniclaude</a><a href="https://kaojarher.github.io/Minimanus2/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Minimanus2</a><a href="https://kaojarher.github.io/Lpczabe/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Lpczabe</a><a href="https://kaojarher.github.io/ultramango/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>ultramango</a><a href="https://kaojarher.github.io/XAT5onboard/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>XAT5onboard</a><a href="https://kaojarher.github.io/AT3onboard/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>AT3onboard</a><a href="https://kaojarher.github.io/Lpczenrpg/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Lpczenrpg</a><a href="https://kaojarher.github.io/WishTool/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>WishTool</a><a href="https://kaojarher.github.io/sunlegend/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>sunlegend</a><a href="https://kaojarher.github.io/Photowall/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Photowall</a><a href="https://kaojarher.github.io/Minigathertown/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Minigathertown</a><a href="https://kaojarher.github.io/Aidiscussion-/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Aidiscussion-</a><a href="https://kaojarher.github.io/Islandnews/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Islandnews</a><a href="https://kaojarher.github.io/Cityhunter/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Cityhunter</a><a href="https://kaojarher.github.io/Fileisland/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Fileisland</a><a href="https://kaojarher.github.io/MobileIsland/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MobileIsland</a><a href="https://kaojarher.github.io/Islandgithub-/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Islandgithub-</a><a href="https://kaojarher.github.io/Pmboard/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Pmboard</a><a href="https://kaojarher.github.io/Rolike/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Rolike</a><a href="https://kaojarher.github.io/Captiononthebridgestartrek/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Captiononthebridgestartrek</a><a href="https://kaojarher.github.io/CgaGo/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>CgaGo</a><a href="https://kaojarher.github.io/Captiononthebridge/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Captiononthebridge</a><a href="https://kaojarher.github.io/MM3Soilder/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MM3Soilder</a><a href="https://kaojarher.github.io/mm3fanran/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>mm3fanran</a><a href="https://kaojarher.github.io/MM3/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MM3</a><a href="https://kaojarher.github.io/miniplantDDjuedong/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>miniplantDDjuedong</a><a href="https://kaojarher.github.io/DDlongyuji/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>DDlongyuji</a><a href="https://kaojarher.github.io/zhihai_si_pro/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>zhihai_si_pro</a><a href="https://kaojarher.github.io/miniplantStartrek/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>miniplantStartrek</a><a href="https://kaojarher.github.io/Miniplantpmtraval/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Miniplantpmtraval</a><a href="https://kaojarher.github.io/Xiangqi/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Xiangqi</a><a href="https://kaojarher.github.io/MiniplantDopo/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MiniplantDopo</a><a href="https://kaojarher.github.io/kvoice/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>kvoice</a><a href="https://kaojarher.github.io/zhihai/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>zhihai</a><a href="https://kaojarher.github.io/xiantu/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>xiantu</a><a href="https://kaojarher.github.io/smgate/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>smgate</a><a href="https://kaojarher.github.io/MMfallout/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MMfallout</a><a href="https://kaojarher.github.io/teamzen/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>teamzen</a><a href="https://kaojarher.github.io/mmfanran/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>mmfanran</a><a href="https://kaojarher.github.io/fandiablo/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>fandiablo</a><a href="https://kaojarher.github.io/MightMagicEmoji/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>MightMagicEmoji</a><a href="https://kaojarher.github.io/Manuslite/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Manuslite</a><a href="https://kaojarher.github.io/TOEIC900/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>TOEIC900</a><a href="https://kaojarher.github.io/DLZen/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>DLZen</a><a href="https://kaojarher.github.io/VoiceAnnouncer/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>VoiceAnnouncer</a><a href="https://kaojarher.github.io/DL/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>DL</a><a href="https://kaojarher.github.io/Rollbot/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Rollbot</a><a href="https://kaojarher.github.io/Cardtool/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Cardtool</a><a href="https://kaojarher.github.io/Acupofcofee/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Acupofcofee</a><a href="https://kaojarher.github.io/Ubereatsim/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Ubereatsim</a><a href="https://kaojarher.github.io/TCGFarbattle/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>TCGFarbattle</a><a href="https://kaojarher.github.io/GoTrip2026/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>GoTrip2026</a><a href="https://kaojarher.github.io/Read20gptpt/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Read20gptpt</a><a href="https://kaojarher.github.io/Weseelight/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Weseelight</a><a href="https://kaojarher.github.io/onepagezen/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>onepagezen</a><a href="https://kaojarher.github.io/GeoCam/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>GeoCam</a><a href="https://kaojarher.github.io/Fanrandicerpg/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Fanrandicerpg</a><a href="https://kaojarher.github.io/Neobookweb/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Neobookweb</a><a href="https://kaojarher.github.io/SEZEN/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>SEZEN</a><a href="https://kaojarher.github.io/SE/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>SE</a><a href="https://kaojarher.github.io/lagenherozen/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>lagenherozen</a><a href="https://kaojarher.github.io/lagenhero/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>lagenhero</a><a href="https://kaojarher.github.io/Hellopet/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Hellopet</a><a href="https://kaojarher.github.io/Mgate/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Mgate</a><a href="https://kaojarher.github.io/Fgate/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Fgate</a><a href="https://kaojarher.github.io/Dopobattle/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Dopobattle</a><a href="https://kaojarher.github.io/3dtopu/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>3dtopu</a><a href="https://kaojarher.github.io/Osintv1/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Osintv1</a><a href="https://kaojarher.github.io/Fantansha/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Fantansha</a><a href="https://kaojarher.github.io/Sangok/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>Sangok</a><a href="https://kaojarher.github.io/FanranFight/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>FanranFight</a><a href="https://kaojarher.github.io/AirSchoolFight/" target="_blank" class="repo-item"><img src="./Mydesktop應用桌面V0_files/25231.png" width="30"><br>AirSchoolFight</a></div>
+        <div class="repo-list" id="repo-list-content"></div>
     </div>
 </div>
 
 <!-- 系統設定視窗 -->
 <div id="settings-window" class="window" style="width: 650px; height: 680px; left: 180px; top: 80px; display: none;">
-    <div class="window-header"><span>⚙️ 系統設定 &amp; 捷徑管理</span><div class="window-controls"><button class="close-btn" onclick="closeWindow(&#39;settings-window&#39;)">✖</button></div></div>
+    <div class="window-header"><span>⚙️ 系統設定 &amp; 捷徑管理</span><div class="window-controls"><button class="close-btn" onclick="closeWindow('settings-window')">✖</button></div></div>
     <div class="window-body">
         <div style="background:#f0f0f0; padding:12px; border-radius:12px;">
             <p><strong>🎨 佈景主題</strong></p>
@@ -470,7 +479,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/9255645.png" width="24"> RPA自動化</span>
+                <span><img src="https://cdn-icons-png.freepik.com/512/9255/9255645.png" width="24"> RPA自動化</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="102"> 工作列</label>
                     <button class="edit-shortcut" data-id="102">✏️</button>
@@ -479,7 +488,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/4248142.png" width="24"> HEDIT</span>
+                <span><img src="https://cdn-icons-png.flaticon.com/512/4248/4248142.png" width="24"> HEDIT</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="103"> 工作列</label>
                     <button class="edit-shortcut" data-id="103">✏️</button>
@@ -497,7 +506,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/cute-robot-head-icon-logo-design-illustration-bot-robotic-logo-for-business-design-template-with-futuristic-flat-black-minimalist-style-isolated-on-white-background-vector.jpg" width="24"> LOOI</span>
+                <span><img src="https://static.vecteezy.com/system/resources/previews/025/785/710/non_2x/cute-robot-head-icon-logo-design-illustration-bot-robotic-logo-for-business-design-template-with-futuristic-flat-black-minimalist-style-isolated-on-white-background-vector.jpg" width="24"> LOOI</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="105"> 工作列</label>
                     <button class="edit-shortcut" data-id="105">✏️</button>
@@ -515,7 +524,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/17588666.png" width="24"> 網路會議室</span>
+                <span><img src="https://cdn-icons-png.flaticon.com/512/17588/17588666.png" width="24"> 網路會議室</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="107"> 工作列</label>
                     <button class="edit-shortcut" data-id="107">✏️</button>
@@ -524,7 +533,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/Google_Chrome_icon-icons.com_66794.png" width="24"> 瀏覽器</span>
+                <span><img src="https://images.icon-icons.com/836/PNG/512/Google_Chrome_icon-icons.com_66794.png" width="24"> 瀏覽器</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="108"> 工作列</label>
                     <button class="edit-shortcut" data-id="108">✏️</button>
@@ -533,7 +542,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/free-newspaper-news-icon-png-701751694975114q0xwdrzcy0.png" width="24"> NEWS</span>
+                <span><img src="https://www.citypng.com/public/uploads/preview/free-newspaper-news-icon-png-701751694975114q0xwdrzcy0.png" width="24"> NEWS</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="109"> 工作列</label>
                     <button class="edit-shortcut" data-id="109">✏️</button>
@@ -542,7 +551,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/instant-camera-polaroid-corporation-icon-png-favpng-LZ434LBPmEWP62kVZiYfKSimB.jpg" width="24"> Instax camera</span>
+                <span><img src="https://img.favpng.com/24/18/3/instant-camera-polaroid-corporation-icon-png-favpng-LZ434LBPmEWP62kVZiYfKSimB.jpg" width="24"> Instax camera</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="110"> 工作列</label>
                     <button class="edit-shortcut" data-id="110">✏️</button>
@@ -551,7 +560,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/110527_90_sldfy000.jpg" width="24"> 失落的封印</span>
+                <span><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIS3O3_NxCLfmPXlMYwTfNKA8T1k4SrfyHIAQ-RjgU1QRamHu-t5IT7hYDvLQB05pBBjlFC4Dca-WUbbzQYIqbYAMWgueA3VYTcpLEqM4NBxBrbkhJmtAuXawVKVPDdSo4EuIg-cX7UJTX/s640/110527_90_sldfy000.jpg" width="24"> 失落的封印</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="111"> 工作列</label>
                     <button class="edit-shortcut" data-id="111">✏️</button>
@@ -569,7 +578,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/8001983.png" width="24"> MCP RPA自動化工具</span>
+                <span><img src="https://cdn-icons-png.flaticon.com/512/8001/8001983.png" width="24"> MCP RPA自動化工具</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="114"> 工作列</label>
                     <button class="edit-shortcut" data-id="114">✏️</button>
@@ -605,7 +614,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/scientist-with-lab-icons_1294240-67530.jpg" width="24"> 類神經實驗室</span>
+                <span><img src="https://img.freepik.com/premium-vector/scientist-with-lab-icons_1294240-67530.jpg" width="24"> 類神經實驗室</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="118"> 工作列</label>
                     <button class="edit-shortcut" data-id="118">✏️</button>
@@ -614,7 +623,7 @@
             </div>
         
             <div class="shortcut-row">
-                <span><img src="./Mydesktop應用桌面V0_files/black-maze-icon-isolated-on-260nw-239033104.jpg" width="24"> MazeWar1974</span>
+                <span><img src="https://www.shutterstock.com/image-vector/black-maze-icon-isolated-on-260nw-239033104.jpg" width="24"> MazeWar1974</span>
                 <div>
                     <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="119"> 工作列</label>
                     <button class="edit-shortcut" data-id="119">✏️</button>
@@ -674,7 +683,7 @@
 
 <!-- 新增/編輯捷徑對話框 (支援 emoji 選擇) -->
 <div id="shortcutDialog" class="window" style="width: 480px; height: 560px; left: 250px; top: 150px; display: none;">
-    <div class="window-header"><span id="dialogTitle">➕ 新增捷徑</span><div class="window-controls"><button class="close-btn" onclick="closeWindow(&#39;shortcutDialog&#39;)">✖</button></div></div>
+    <div class="window-header"><span id="dialogTitle">➕ 新增捷徑</span><div class="window-controls"><button class="close-btn" onclick="closeWindow('shortcutDialog')">✖</button></div></div>
     <div class="window-body">
         <div class="shortcut-form">
             <label>捷徑名稱:</label><input type="text" id="editShortcutName" placeholder="名稱">
@@ -701,7 +710,7 @@
             </div>
             <label>動作類型:</label>
             <select id="editShortcutActionType"><option value="url">開啟網址</option><option value="function">執行函數</option></select>
-            <label>目標 (網址或函數呼叫):</label><input type="text" id="editShortcutTarget" placeholder="https:// 或 openWindow(&#39;repo-window&#39;)">
+            <label>目標 (網址或函數呼叫):</label><input type="text" id="editShortcutTarget" placeholder="https:// 或 openWindow('repo-window')">
             <label><input type="checkbox" id="editShortcutPinTaskbar"> 顯示於工作列 (快速啟動)</label>
             <button id="saveShortcutBtn" style="margin-top:12px;">💾 儲存</button>
         </div>
@@ -709,7 +718,7 @@
 </div>
 
 <!-- 開始選單 -->
-<div id="startMenu" class="start-menu" style="position:fixed; bottom:50px; left:0; width:260px; background:rgba(240,240,245,0.95); backdrop-filter:blur(20px); border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.3); z-index:250; display:none; padding:8px 0;"></div>
+<div id="startMenu" class="start-menu" style="position:fixed; bottom:50px; left:0; width:260px; background:rgba(240,240,245,0.95); -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px); border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.3); z-index:250; display:none; padding:8px 0;"></div>
 
 <!-- 群組展開彈窗 -->
 <div id="groupPopupOverlay" onclick="closeGroupPopup()"></div>
@@ -720,7 +729,7 @@
 
 <!-- 群組管理對話框 -->
 <div id="groupDialog" class="window" style="width: 500px; height: 560px; left: 200px; top: 120px;">
-    <div class="window-header"><span id="groupDialogTitle">📂 建立群組</span><div class="window-controls"><button class="close-btn" onclick="closeWindow(&#39;groupDialog&#39;)">✖</button></div></div>
+    <div class="window-header"><span id="groupDialogTitle">📂 建立群組</span><div class="window-controls"><button class="close-btn" onclick="closeWindow('groupDialog')">✖</button></div></div>
     <div class="window-body">
         <div class="shortcut-form">
             <label>群組名稱:</label>
@@ -742,702 +751,1195 @@
 </div>
 
 <script>
-    // ======================= 內嵌預設設定 (由 dashboard_full.json 整合) =======================
-    const BUNDLED_CONFIG = {
+window.onerror=function(m,u,l){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#fee;color:#900;padding:8px';d.textContent='錯誤：'+m+'（第 '+l+' 行）';document.body.appendChild(d);};
+(function(){var E=Element.prototype;if(!E.closest){E.closest=function(s){var n=this,m=E.matches||E.webkitMatchesSelector;while(n&&n.nodeType===1){if(m.call(n,s))return n;n=n.parentNode;}return null;};}
+[window.NodeList,window.HTMLCollection].forEach(function(C){if(!C)return;if(!C.prototype.forEach)C.prototype.forEach=Array.prototype.forEach;if(window.Symbol&&!C.prototype[Symbol.iterator])C.prototype[Symbol.iterator]=Array.prototype[Symbol.iterator];});
+if(!window.fetch){window.fetch=function(url){return new Promise(function(ok,no){var x=new XMLHttpRequest();x.open('GET',url);x.onload=function(){ok({ok:x.status>=200&&x.status<300,status:x.status,json:function(){return Promise.resolve(JSON.parse(x.responseText));},text:function(){return Promise.resolve(x.responseText);}});};x.onerror=function(){no(new TypeError('network error'));};x.send();});};}})();
+function _regenerator() { var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
+function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
+function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == typeof o ? o : o + ""; }
+function _toPrimitive(t, e) { if ("object" != typeof t && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+var BUNDLED_CONFIG = {
   "theme": "xp",
   "wallpaperType": "image",
   "wallpaperValue": "https://images.pexels.com/photos/388415/pexels-photo-388415.jpeg",
   "github": {
     "username": "kaojarher",
     "repoConfig": {
-      "projects": [
-        "Dor","OfficeLeanTool","Cardnote","Mingpan","FilmScaner","potocollage",
-        "NanoMarkRemove","Clunar-","officetool","Mydesktop","HEDIT",
-        "ApolloGuidanceComputer","meetingroom","RPABlockly","dorotextgame","kao360",
-        "news","C11sim","Elisa1","Myphone","LeanQA","Myagent","Mdedit","Mytoolcard",
-        "Camera","flysim","utramanbattlecard","artemis2","HtmlAgent","ISS","minilooi",
-        "sha","fanranrpg","fanran","blog-content"
-      ],
+      "projects": ["Dor", "OfficeLeanTool", "Cardnote", "Mingpan", "FilmScaner", "potocollage", "NanoMarkRemove", "Clunar-", "officetool", "Mydesktop", "HEDIT", "ApolloGuidanceComputer", "meetingroom", "RPABlockly", "dorotextgame", "kao360", "news", "C11sim", "Elisa1", "Myphone", "LeanQA", "Myagent", "Mdedit", "Mytoolcard", "Camera", "flysim", "utramanbattlecard", "artemis2", "HtmlAgent", "ISS", "minilooi", "sha", "fanranrpg", "fanran", "blog-content"],
       "githubUsername": "kaojarher",
       "userModified": false
     }
   },
-  "shortcuts": [
-    {"id":1,"name":"我的儲存庫","iconType":"emoji","icon":"📁","actionType":"function","actionValue":"openWindow('repo-window')","pinToTaskbar":true},
-    {"id":2,"name":"系統設定","iconType":"emoji","icon":"⚙️","actionType":"function","actionValue":"openWindow('settings-window')","pinToTaskbar":true},
-    {"id":3,"name":"關於","iconType":"emoji","icon":"ℹ️","actionType":"function","actionValue":"showAbout()","pinToTaskbar":false},
-    {"id":100,"name":"凡人","iconType":"emoji","icon":"🧘","actionType":"url","actionValue":"https://kaojarher.github.io/fanran/","pinToTaskbar":false},
-    {"id":112,"name":"GITHUB","iconType":"emoji","icon":"⚙️","actionType":"url","actionValue":"https://github.com/","pinToTaskbar":false},
-    {"id":101,"name":"flysimuation","iconType":"emoji","icon":"🛩","actionType":"url","actionValue":"https://kaojarher.github.io/flysim/","pinToTaskbar":false},
-    {"id":102,"name":"RPA自動化","iconType":"url","icon":"https://cdn-icons-png.freepik.com/512/9255/9255645.png","actionType":"url","actionValue":"https://kaojarher.github.io/RPABlockly/","pinToTaskbar":false},
-    {"id":103,"name":"HEDIT","iconType":"url","icon":"https://cdn-icons-png.flaticon.com/512/4248/4248142.png","actionType":"url","actionValue":"https://kaojarher.github.io/HEDIT/","pinToTaskbar":false},
-    {"id":104,"name":"ISS國際航空站","iconType":"emoji","icon":"🛰","actionType":"url","actionValue":"https://kaojarher.github.io/ISS/","pinToTaskbar":false},
-    {"id":105,"name":"LOOI","iconType":"url","icon":"https://static.vecteezy.com/system/resources/previews/025/785/710/non_2x/cute-robot-head-icon-logo-design-illustration-bot-robotic-logo-for-business-design-template-with-futuristic-flat-black-minimalist-style-isolated-on-white-background-vector.jpg","actionType":"url","actionValue":"https://kaojarher.github.io/minilooi/","pinToTaskbar":false},
-    {"id":106,"name":"MD檔編輯器","iconType":"emoji","icon":"📑","actionType":"url","actionValue":"https://kaojarher.github.io/Mdedit/","pinToTaskbar":false},
-    {"id":107,"name":"網路會議室","iconType":"url","icon":"https://cdn-icons-png.flaticon.com/512/17588/17588666.png","actionType":"url","actionValue":"https://kaojarher.github.io/meetingroom/","pinToTaskbar":false},
-    {"id":108,"name":"瀏覽器","iconType":"url","icon":"https://images.icon-icons.com/836/PNG/512/Google_Chrome_icon-icons.com_66794.png","actionType":"url","actionValue":"https://www.google.com/","pinToTaskbar":false},
-    {"id":109,"name":"NEWS","iconType":"url","icon":"https://www.citypng.com/public/uploads/preview/free-newspaper-news-icon-png-701751694975114q0xwdrzcy0.png","actionType":"url","actionValue":"https://kaojarher.github.io/news/","pinToTaskbar":false},
-    {"id":110,"name":"Instax camera","iconType":"url","icon":"https://img.favpng.com/24/18/3/instant-camera-polaroid-corporation-icon-png-favpng-LZ434LBPmEWP62kVZiYfKSimB.jpg","actionType":"url","actionValue":"https://kaojarher.github.io/Camera/","pinToTaskbar":false},
-    {"id":111,"name":"失落的封印","iconType":"url","icon":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIS3O3_NxCLfmPXlMYwTfNKA8T1k4SrfyHIAQ-RjgU1QRamHu-t5IT7hYDvLQB05pBBjlFC4Dca-WUbbzQYIqbYAMWgueA3VYTcpLEqM4NBxBrbkhJmtAuXawVKVPDdSo4EuIg-cX7UJTX/s640/110527_90_sldfy000.jpg","actionType":"url","actionValue":"https://kaojarher.github.io/Dor/","pinToTaskbar":false},
-    {"id":113,"name":"SimCityEmoji","iconType":"emoji","icon":"🌁","actionType":"url","actionValue":"https://kaojarher.github.io/SimCityE/","pinToTaskbar":false},
-    {"id":114,"name":"MCP RPA自動化工具","iconType":"url","icon":"https://cdn-icons-png.flaticon.com/512/8001/8001983.png","actionType":"url","actionValue":"https://kaojarher.github.io/MCPRPA/","pinToTaskbar":false},
-    {"id":115,"name":"相片拼貼工具","iconType":"emoji","icon":"🖼️","actionType":"url","actionValue":"https://kaojarher.github.io/potocollage/","pinToTaskbar":false},
-    {"id":116,"name":"小隻AI","iconType":"url","icon":"https://png.pngtree.com/png-vector/20250205/ourlarge/pngtree-ai-icon-png-image_15382528.png","actionType":"url","actionValue":"https://kaojarher.github.io/AiAide/","pinToTaskbar":false},
-    {"id":117,"name":"珍妮AI","iconType":"emoji","icon":"😊","actionType":"url","actionValue":"https://kaojarher.github.io/Janny/","pinToTaskbar":false},
-    {"id":118,"name":"類神經實驗室","iconType":"url","icon":"https://img.freepik.com/premium-vector/scientist-with-lab-icons_1294240-67530.jpg","actionType":"url","actionValue":"https://kaojarher.github.io/NeuralLab/","pinToTaskbar":false},
-    {"id":119,"name":"MazeWar1974","iconType":"url","icon":"https://www.shutterstock.com/image-vector/black-maze-icon-isolated-on-260nw-239033104.jpg","actionType":"url","actionValue":"https://kaojarher.github.io/1974MazeWar/","pinToTaskbar":false}
-  ],
+  "shortcuts": [{
+    "id": 1,
+    "name": "我的儲存庫",
+    "iconType": "emoji",
+    "icon": "📁",
+    "actionType": "function",
+    "actionValue": "openWindow('repo-window')",
+    "pinToTaskbar": true
+  }, {
+    "id": 2,
+    "name": "系統設定",
+    "iconType": "emoji",
+    "icon": "⚙️",
+    "actionType": "function",
+    "actionValue": "openWindow('settings-window')",
+    "pinToTaskbar": true
+  }, {
+    "id": 3,
+    "name": "關於",
+    "iconType": "emoji",
+    "icon": "ℹ️",
+    "actionType": "function",
+    "actionValue": "showAbout()",
+    "pinToTaskbar": false
+  }, {
+    "id": 100,
+    "name": "凡人",
+    "iconType": "emoji",
+    "icon": "🧘",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/fanran/",
+    "pinToTaskbar": false
+  }, {
+    "id": 112,
+    "name": "GITHUB",
+    "iconType": "emoji",
+    "icon": "⚙️",
+    "actionType": "url",
+    "actionValue": "https://github.com/",
+    "pinToTaskbar": false
+  }, {
+    "id": 101,
+    "name": "flysimuation",
+    "iconType": "emoji",
+    "icon": "🛩",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/flysim/",
+    "pinToTaskbar": false
+  }, {
+    "id": 102,
+    "name": "RPA自動化",
+    "iconType": "url",
+    "icon": "https://cdn-icons-png.freepik.com/512/9255/9255645.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/RPABlockly/",
+    "pinToTaskbar": false
+  }, {
+    "id": 103,
+    "name": "HEDIT",
+    "iconType": "url",
+    "icon": "https://cdn-icons-png.flaticon.com/512/4248/4248142.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/HEDIT/",
+    "pinToTaskbar": false
+  }, {
+    "id": 104,
+    "name": "ISS國際航空站",
+    "iconType": "emoji",
+    "icon": "🛰",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/ISS/",
+    "pinToTaskbar": false
+  }, {
+    "id": 105,
+    "name": "LOOI",
+    "iconType": "url",
+    "icon": "https://static.vecteezy.com/system/resources/previews/025/785/710/non_2x/cute-robot-head-icon-logo-design-illustration-bot-robotic-logo-for-business-design-template-with-futuristic-flat-black-minimalist-style-isolated-on-white-background-vector.jpg",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/minilooi/",
+    "pinToTaskbar": false
+  }, {
+    "id": 106,
+    "name": "MD檔編輯器",
+    "iconType": "emoji",
+    "icon": "📑",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/Mdedit/",
+    "pinToTaskbar": false
+  }, {
+    "id": 107,
+    "name": "網路會議室",
+    "iconType": "url",
+    "icon": "https://cdn-icons-png.flaticon.com/512/17588/17588666.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/meetingroom/",
+    "pinToTaskbar": false
+  }, {
+    "id": 108,
+    "name": "瀏覽器",
+    "iconType": "url",
+    "icon": "https://images.icon-icons.com/836/PNG/512/Google_Chrome_icon-icons.com_66794.png",
+    "actionType": "url",
+    "actionValue": "https://www.google.com/",
+    "pinToTaskbar": false
+  }, {
+    "id": 109,
+    "name": "NEWS",
+    "iconType": "url",
+    "icon": "https://www.citypng.com/public/uploads/preview/free-newspaper-news-icon-png-701751694975114q0xwdrzcy0.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/news/",
+    "pinToTaskbar": false
+  }, {
+    "id": 110,
+    "name": "Instax camera",
+    "iconType": "url",
+    "icon": "https://img.favpng.com/24/18/3/instant-camera-polaroid-corporation-icon-png-favpng-LZ434LBPmEWP62kVZiYfKSimB.jpg",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/Camera/",
+    "pinToTaskbar": false
+  }, {
+    "id": 111,
+    "name": "失落的封印",
+    "iconType": "url",
+    "icon": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIS3O3_NxCLfmPXlMYwTfNKA8T1k4SrfyHIAQ-RjgU1QRamHu-t5IT7hYDvLQB05pBBjlFC4Dca-WUbbzQYIqbYAMWgueA3VYTcpLEqM4NBxBrbkhJmtAuXawVKVPDdSo4EuIg-cX7UJTX/s640/110527_90_sldfy000.jpg",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/Dor/",
+    "pinToTaskbar": false
+  }, {
+    "id": 113,
+    "name": "SimCityEmoji",
+    "iconType": "emoji",
+    "icon": "🌁",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/SimCityE/",
+    "pinToTaskbar": false
+  }, {
+    "id": 114,
+    "name": "MCP RPA自動化工具",
+    "iconType": "url",
+    "icon": "https://cdn-icons-png.flaticon.com/512/8001/8001983.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/MCPRPA/",
+    "pinToTaskbar": false
+  }, {
+    "id": 115,
+    "name": "相片拼貼工具",
+    "iconType": "emoji",
+    "icon": "🖼️",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/potocollage/",
+    "pinToTaskbar": false
+  }, {
+    "id": 116,
+    "name": "小隻AI",
+    "iconType": "url",
+    "icon": "https://png.pngtree.com/png-vector/20250205/ourlarge/pngtree-ai-icon-png-image_15382528.png",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/AiAide/",
+    "pinToTaskbar": false
+  }, {
+    "id": 117,
+    "name": "珍妮AI",
+    "iconType": "emoji",
+    "icon": "😊",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/Janny/",
+    "pinToTaskbar": false
+  }, {
+    "id": 118,
+    "name": "類神經實驗室",
+    "iconType": "url",
+    "icon": "https://img.freepik.com/premium-vector/scientist-with-lab-icons_1294240-67530.jpg",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/NeuralLab/",
+    "pinToTaskbar": false
+  }, {
+    "id": 119,
+    "name": "MazeWar1974",
+    "iconType": "url",
+    "icon": "https://www.shutterstock.com/image-vector/black-maze-icon-isolated-on-260nw-239033104.jpg",
+    "actionType": "url",
+    "actionValue": "https://kaojarher.github.io/1974MazeWar/",
+    "pinToTaskbar": false
+  }],
   "nextId": 120,
-  "groups": [
-    {"id":1,"name":"生產力工具","emoji":"📂","memberIds":[102,103,106,107,114]},
-    {"id":2,"name":"休閒娛樂","emoji":"📂","memberIds":[100,101,111,113,119]},
-    {"id":3,"name":"影像編修","emoji":"📂","memberIds":[110,115]},
-    {"id":4,"name":"人工智慧","emoji":"📂","memberIds":[105,116,117,118]}
-  ],
+  "groups": [{
+    "id": 1,
+    "name": "生產力工具",
+    "emoji": "📂",
+    "memberIds": [102, 103, 106, 107, 114]
+  }, {
+    "id": 2,
+    "name": "休閒娛樂",
+    "emoji": "📂",
+    "memberIds": [100, 101, 111, 113, 119]
+  }, {
+    "id": 3,
+    "name": "影像編修",
+    "emoji": "📂",
+    "memberIds": [110, 115]
+  }, {
+    "id": 4,
+    "name": "人工智慧",
+    "emoji": "📂",
+    "memberIds": [105, 116, 117, 118]
+  }],
   "nextGroupId": 5
 };
-
-    // ======================= 全域資料 =======================
-    let currentTheme = "xp";
-    let currentGitHubUsername = "kaojarher";
-    let repoConfig = { projects: [], githubUsername: "kaojarher", userModified: false };
-    let desktopShortcuts = [];
-    let nextShortcutId = 100;
-    let wallpaperType = "image"; // "image" or "color"
-    let wallpaperValue = null;    // 圖片URL 或 顏色值
-    let editingShortcutId = null;
-    let dragSrcIndex = null;
-    // 群組資料：[{ id, name, emoji, memberIds: [shortcutId,...] }]
-    let desktopGroups = [];
-    let nextGroupId = 1;
-    let editingGroupId = null;
-    
-    // 預設捷徑 (保留相容，但實際由 BUNDLED_CONFIG 提供)
-    const defaultShortcuts = BUNDLED_CONFIG.shortcuts;
-    
-    // ======================= 儲存與載入 =======================
-    function saveAllSettings() {
-        const fullData = {
-            theme: currentTheme,
-            wallpaperType, wallpaperValue,
-            github: { username: currentGitHubUsername, repoConfig },
-            shortcuts: desktopShortcuts,
-            nextId: nextShortcutId,
-            groups: desktopGroups,
-            nextGroupId: nextGroupId
-        };
-        localStorage.setItem('dashboard_full_config_v2', JSON.stringify(fullData));
+var currentTheme = "xp";
+var currentGitHubUsername = "kaojarher";
+var repoConfig = {
+  projects: [],
+  githubUsername: "kaojarher",
+  userModified: false
+};
+var desktopShortcuts = [];
+var nextShortcutId = 100;
+var wallpaperType = "image";
+var wallpaperValue = null;
+var editingShortcutId = null;
+var dragSrcIndex = null;
+var desktopGroups = [];
+var nextGroupId = 1;
+var editingGroupId = null;
+var defaultShortcuts = BUNDLED_CONFIG.shortcuts;
+function saveAllSettings() {
+  var fullData = {
+    theme: currentTheme,
+    wallpaperType: wallpaperType,
+    wallpaperValue: wallpaperValue,
+    github: {
+      username: currentGitHubUsername,
+      repoConfig: repoConfig
+    },
+    shortcuts: desktopShortcuts,
+    nextId: nextShortcutId,
+    groups: desktopGroups,
+    nextGroupId: nextGroupId
+  };
+  localStorage.setItem('dashboard_full_config_v2', JSON.stringify(fullData));
+}
+function loadAllSettings() {
+  var saved = localStorage.getItem('dashboard_full_config_v2');
+  if (!saved) return;
+  try {
+    var data = JSON.parse(saved);
+    if (data.theme) setTheme(data.theme, false);
+    if (data.wallpaperType && data.wallpaperValue !== undefined) {
+      wallpaperType = data.wallpaperType;
+      wallpaperValue = data.wallpaperValue;
+      applyWallpaperFromState();
     }
-    
-    function loadAllSettings() {
-        const saved = localStorage.getItem('dashboard_full_config_v2');
-        if (!saved) return;
-        try {
-            const data = JSON.parse(saved);
-            if (data.theme) setTheme(data.theme, false);
-            if (data.wallpaperType && data.wallpaperValue !== undefined) {
-                wallpaperType = data.wallpaperType;
-                wallpaperValue = data.wallpaperValue;
-                applyWallpaperFromState();
-            }
-            if (data.github) {
-                currentGitHubUsername = data.github.username;
-                repoConfig = data.github.repoConfig || { projects: [], githubUsername: currentGitHubUsername, userModified: false };
-                if (!repoConfig.projects) repoConfig.projects = [];
-                renderRepos();
-                updateAccountDisplay();
-            }
-            if (data.shortcuts && Array.isArray(data.shortcuts)) {
-                desktopShortcuts = data.shortcuts;
-                renderDesktopIcons();
-                renderShortcutManager();
-                renderQuickLaunch();
-            }
-            if (data.nextId) nextShortcutId = data.nextId;
-            if (data.groups && Array.isArray(data.groups)) {
-                desktopGroups = data.groups;
-                renderGroupManager();
-            }
-            if (data.nextGroupId) nextGroupId = data.nextGroupId;
-        } catch(e) { console.warn(e); }
+    if (data.github) {
+      currentGitHubUsername = data.github.username;
+      repoConfig = data.github.repoConfig || {
+        projects: [],
+        githubUsername: currentGitHubUsername,
+        userModified: false
+      };
+      if (!repoConfig.projects) repoConfig.projects = [];
+      renderRepos();
+      updateAccountDisplay();
     }
-    
-    // 桌布套用
-    function applyWallpaperFromState() {
-        if (wallpaperType === "color" && wallpaperValue) {
-            document.body.style.backgroundImage = "none";
-            document.body.style.backgroundColor = wallpaperValue;
-        } else if (wallpaperType === "image" && wallpaperValue) {
-            document.body.style.backgroundColor = "";
-            document.body.style.backgroundImage = `url('${wallpaperValue}')`;
-            document.body.style.backgroundSize = "cover";
-            document.body.style.backgroundPosition = "center";
-        } else {
-            // 預設主題桌布
-            setDefaultThemeWallpaper();
-        }
+    if (data.shortcuts && Array.isArray(data.shortcuts)) {
+      desktopShortcuts = data.shortcuts;
+      renderDesktopIcons();
+      renderShortcutManager();
+      renderQuickLaunch();
     }
-    function setDefaultThemeWallpaper() {
-        document.body.style.backgroundColor = "";
-        if (currentTheme === "xp") {
-            document.body.style.backgroundImage = "url('https://wallpapercave.com/wp/wp1851030.jpg')";
-        } else {
-            document.body.style.backgroundImage = "url('https://images.pexels.com/photos/268533/pexels-photo-268533.jpeg?auto=compress&cs=tinysrgb&w=1600')";
-        }
-        document.body.style.backgroundSize = "cover";
+    if (data.nextId) nextShortcutId = data.nextId;
+    if (data.groups && Array.isArray(data.groups)) {
+      desktopGroups = data.groups;
+      renderGroupManager();
     }
-    function setSolidColor(color) {
-        wallpaperType = "color";
-        wallpaperValue = color;
-        document.body.style.backgroundImage = "none";
-        document.body.style.backgroundColor = color;
+    if (data.nextGroupId) nextGroupId = data.nextGroupId;
+  } catch (e) {
+    console.warn(e);
+  }
+}
+function applyWallpaperFromState() {
+  if (wallpaperType === "color" && wallpaperValue) {
+    document.body.style.backgroundImage = "none";
+    document.body.style.backgroundColor = wallpaperValue;
+  } else if (wallpaperType === "image" && wallpaperValue) {
+    document.body.style.backgroundColor = "";
+    document.body.style.backgroundImage = "url('".concat(wallpaperValue, "')");
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+  } else {
+    setDefaultThemeWallpaper();
+  }
+}
+function setDefaultThemeWallpaper() {
+  document.body.style.backgroundColor = "";
+  if (currentTheme === "xp") {
+    document.body.style.backgroundImage = "url('https://wallpapercave.com/wp/wp1851030.jpg')";
+  } else {
+    document.body.style.backgroundImage = "url('https://images.pexels.com/photos/268533/pexels-photo-268533.jpeg?auto=compress&cs=tinysrgb&w=1600')";
+  }
+  document.body.style.backgroundSize = "cover";
+}
+function setSolidColor(color) {
+  wallpaperType = "color";
+  wallpaperValue = color;
+  document.body.style.backgroundImage = "none";
+  document.body.style.backgroundColor = color;
+  saveAllSettings();
+  document.getElementById('colorPreview').style.backgroundColor = color;
+}
+function setImageWallpaper(url) {
+  wallpaperType = "image";
+  wallpaperValue = url;
+  document.body.style.backgroundColor = "";
+  document.body.style.backgroundImage = "url('".concat(url, "')");
+  document.body.style.backgroundSize = "cover";
+  document.body.style.backgroundPosition = "center";
+  saveAllSettings();
+}
+function resetWallpaper() {
+  wallpaperType = "image";
+  wallpaperValue = null;
+  setDefaultThemeWallpaper();
+  saveAllSettings();
+}
+function setTheme(theme) {
+  var save = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  currentTheme = theme;
+  document.body.classList.remove("xp-theme", "mac-theme");
+  document.body.classList.add(theme === "xp" ? "xp-theme" : "mac-theme");
+  if (!wallpaperValue || wallpaperType === "image" && !wallpaperValue) setDefaultThemeWallpaper();
+  if (save) saveAllSettings();
+}
+function getGroupedShortcutIds() {
+  var ids = new Set();
+  desktopGroups.forEach(function (g) {
+    return g.memberIds.forEach(function (id) {
+      return ids.add(id);
+    });
+  });
+  return ids;
+}
+function renderDesktopIcons() {
+  var container = document.getElementById('iconsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  var groupedIds = getGroupedShortcutIds();
+  desktopGroups.forEach(function (group) {
+    var members = group.memberIds.map(function (id) {
+      return desktopShortcuts.find(function (s) {
+        return s.id === id;
+      });
+    }).filter(Boolean);
+    if (!members.length) return;
+    var groupDiv = document.createElement('div');
+    groupDiv.className = 'icon-group';
+    var previews = members.slice(0, 4).map(function (s) {
+      if (s.iconType === 'emoji') return "<div class=\"group-preview-icon\" style=\"font-size:13px;\">".concat(s.icon, "</div>");
+      return "<div class=\"group-preview-icon\"><img src=\"".concat(s.icon, "\" onerror=\"this.style.display='none'\"></div>");
+    }).join('');
+    var extra = '';
+    for (var i = members.length; i < 4; i++) extra += "<div class=\"group-preview-icon\"></div>";
+    groupDiv.innerHTML = "<div class=\"group-folder\">".concat(previews).concat(extra, "</div><span>").concat(escapeHtml(group.name), "</span>");
+    groupDiv.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openGroupPopup(group, groupDiv);
+    });
+    container.appendChild(groupDiv);
+  });
+  desktopShortcuts.forEach(function (shortcut, idx) {
+    if (groupedIds.has(shortcut.id)) return;
+    var iconDiv = document.createElement('div');
+    iconDiv.className = 'icon';
+    iconDiv.setAttribute('draggable', 'true');
+    iconDiv.setAttribute('data-index', idx);
+    var innerIcon = '';
+    if (shortcut.iconType === 'emoji') {
+      innerIcon = "<div class=\"icon-img\" style=\"font-size:52px; line-height:1;\">".concat(shortcut.icon || '📄', "</div>");
+    } else {
+      innerIcon = "<div class=\"icon-img\"><img src=\"".concat(shortcut.icon, "\" onerror=\"this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'\"></div>");
+    }
+    iconDiv.innerHTML = innerIcon + "<span>".concat(escapeHtml(shortcut.name), "</span>");
+    iconDiv.addEventListener('click', function (e) {
+      e.stopPropagation();
+      executeAction(shortcut);
+    });
+    iconDiv.addEventListener('dragstart', handleDragStart);
+    iconDiv.addEventListener('dragover', handleDragOver);
+    iconDiv.addEventListener('drop', handleDrop);
+    iconDiv.addEventListener('dragend', handleDragEnd);
+    container.appendChild(iconDiv);
+  });
+}
+function openGroupPopup(group, anchorEl) {
+  var popup = document.getElementById('groupPopup');
+  var overlay = document.getElementById('groupPopupOverlay');
+  var grid = document.getElementById('groupPopupGrid');
+  var titleEl = document.getElementById('groupPopupTitle');
+  titleEl.textContent = (group.emoji || '📂') + ' ' + group.name;
+  grid.innerHTML = '';
+  var members = group.memberIds.map(function (id) {
+    return desktopShortcuts.find(function (s) {
+      return s.id === id;
+    });
+  }).filter(Boolean);
+  members.forEach(function (s) {
+    var item = document.createElement('div');
+    item.className = 'popup-item';
+    var iconHtml = '';
+    if (s.iconType === 'emoji') {
+      iconHtml = "<div class=\"popup-icon\">".concat(s.icon, "</div>");
+    } else {
+      iconHtml = "<img src=\"".concat(s.icon, "\" onerror=\"this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'\">");
+    }
+    item.innerHTML = iconHtml + "<span>".concat(escapeHtml(s.name), "</span>");
+    item.addEventListener('click', function () {
+      executeAction(s);
+      closeGroupPopup();
+    });
+    grid.appendChild(item);
+  });
+  overlay.style.display = 'block';
+  popup.style.display = 'block';
+  var rect = anchorEl.getBoundingClientRect();
+  var pw = Math.max(popup.offsetWidth, 240);
+  var ph = Math.max(popup.offsetHeight, 160);
+  var left = rect.left + rect.width / 2 - pw / 2;
+  var top = rect.top - ph - 12;
+  if (top < 10) top = rect.bottom + 10;
+  if (left < 10) left = 10;
+  if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
+}
+function closeGroupPopup() {
+  document.getElementById('groupPopup').style.display = 'none';
+  document.getElementById('groupPopupOverlay').style.display = 'none';
+}
+function renderGroupManager() {
+  var container = document.getElementById('groupListContainer');
+  if (!container) return;
+  if (!desktopGroups.length) {
+    container.innerHTML = "<div style='padding:8px;'>尚無群組，點擊新增</div>";
+    return;
+  }
+  container.innerHTML = desktopGroups.map(function (g) {
+    var count = g.memberIds.length;
+    return "<div class=\"group-row\">\n                <span style=\"font-size:20px;\">".concat(g.emoji || '📂', "</span>\n                <span>").concat(escapeHtml(g.name), " <small style=\"color:#888;\">(").concat(count, " 個捷徑)</small></span>\n                <div>\n                    <button class=\"edit-group\" data-gid=\"").concat(g.id, "\">✏️</button>\n                    <button class=\"del-group\" data-gid=\"").concat(g.id, "\">🗑️</button>\n                </div>\n            </div>");
+  }).join('');
+  document.querySelectorAll('.edit-group').forEach(function (btn) {
+    return btn.addEventListener('click', function () {
+      return openGroupDialog(parseInt(btn.getAttribute('data-gid')));
+    });
+  });
+  document.querySelectorAll('.del-group').forEach(function (btn) {
+    return btn.addEventListener('click', function () {
+      return deleteGroupById(parseInt(btn.getAttribute('data-gid')));
+    });
+  });
+}
+function openGroupDialog() {
+  var gid = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+  editingGroupId = gid;
+  document.getElementById('groupDialogTitle').innerText = gid === null ? '📂 建立群組' : '✏️ 編輯群組';
+  var currentMembers = [];
+  if (gid !== null) {
+    var g = desktopGroups.find(function (g) {
+      return g.id === gid;
+    });
+    if (g) {
+      document.getElementById('editGroupName').value = g.name;
+      document.getElementById('editGroupEmoji').value = g.emoji || '📂';
+      currentMembers = g.memberIds;
+    }
+  } else {
+    document.getElementById('editGroupName').value = '';
+    document.getElementById('editGroupEmoji').value = '📂';
+  }
+  var box = document.getElementById('groupMemberCheckboxes');
+  box.innerHTML = desktopShortcuts.map(function (s) {
+    var checked = currentMembers.includes(s.id) ? 'checked' : '';
+    var icon = s.iconType === 'emoji' ? s.icon : '🖼️';
+    return "<label style=\"display:flex;align-items:center;gap:8px;padding:4px;cursor:pointer;\">\n                <input type=\"checkbox\" class=\"group-member-cb\" value=\"".concat(s.id, "\" ").concat(checked, ">\n                <span style=\"font-size:18px;\">").concat(icon, "</span> ").concat(escapeHtml(s.name), "\n            </label>");
+  }).join('');
+  openWindow('groupDialog');
+}
+function saveGroupFromDialog() {
+  var name = document.getElementById('editGroupName').value.trim();
+  var emoji = document.getElementById('editGroupEmoji').value.trim() || '📂';
+  if (!name) {
+    alert('請填寫群組名稱');
+    return;
+  }
+  var memberIds = _toConsumableArray(document.querySelectorAll('.group-member-cb:checked')).map(function (cb) {
+    return parseInt(cb.value);
+  });
+  if (!memberIds.length) {
+    alert('請至少選擇一個捷徑');
+    return;
+  }
+  if (editingGroupId === null) {
+    desktopGroups.push({
+      id: nextGroupId++,
+      name: name,
+      emoji: emoji,
+      memberIds: memberIds
+    });
+  } else {
+    var idx = desktopGroups.findIndex(function (g) {
+      return g.id === editingGroupId;
+    });
+    if (idx !== -1) desktopGroups[idx] = _objectSpread(_objectSpread({}, desktopGroups[idx]), {}, {
+      name: name,
+      emoji: emoji,
+      memberIds: memberIds
+    });
+  }
+  closeWindow('groupDialog');
+  renderDesktopIcons();
+  renderGroupManager();
+  saveAllSettings();
+}
+function deleteGroupById(gid) {
+  if (confirm('刪除此群組？（捷徑本身不會刪除）')) {
+    desktopGroups = desktopGroups.filter(function (g) {
+      return g.id !== gid;
+    });
+    renderDesktopIcons();
+    renderGroupManager();
+    saveAllSettings();
+  }
+}
+function renderShortcutManager() {
+  var container = document.getElementById('shortcutListContainer');
+  if (!container) return;
+  if (!desktopShortcuts.length) {
+    container.innerHTML = "<div style='padding:8px;'>尚無捷徑，點擊新增</div>";
+    return;
+  }
+  container.innerHTML = desktopShortcuts.map(function (short) {
+    return "\n            <div class=\"shortcut-row\">\n                <span>".concat(short.iconType === 'emoji' ? "<span style=\"font-size:24px;\">".concat(short.icon, "</span>") : "<img src=\"".concat(short.icon, "\" width=\"24\">"), " ").concat(escapeHtml(short.name), "</span>\n                <div>\n                    <label style=\"font-size:12px;\"><input type=\"checkbox\" class=\"pin-checkbox\" data-id=\"").concat(short.id, "\" ").concat(short.pinToTaskbar ? 'checked' : '', "> 工作列</label>\n                    <button class=\"edit-shortcut\" data-id=\"").concat(short.id, "\">✏️</button>\n                    <button class=\"del-shortcut\" data-id=\"").concat(short.id, "\">🗑️</button>\n                </div>\n            </div>\n        ");
+  }).join('');
+  document.querySelectorAll('.edit-shortcut').forEach(function (btn) {
+    return btn.addEventListener('click', function (e) {
+      return openEditDialog(parseInt(btn.getAttribute('data-id')));
+    });
+  });
+  document.querySelectorAll('.del-shortcut').forEach(function (btn) {
+    return btn.addEventListener('click', function (e) {
+      return deleteShortcutById(parseInt(btn.getAttribute('data-id')));
+    });
+  });
+  document.querySelectorAll('.pin-checkbox').forEach(function (cb) {
+    return cb.addEventListener('change', function (e) {
+      var id = parseInt(cb.getAttribute('data-id'));
+      var s = desktopShortcuts.find(function (s) {
+        return s.id === id;
+      });
+      if (s) {
+        s.pinToTaskbar = cb.checked;
         saveAllSettings();
-        document.getElementById('colorPreview').style.backgroundColor = color;
-    }
-    function setImageWallpaper(url) {
-        wallpaperType = "image";
-        wallpaperValue = url;
-        document.body.style.backgroundColor = "";
-        document.body.style.backgroundImage = `url('${url}')`;
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundPosition = "center";
-        saveAllSettings();
-    }
-    function resetWallpaper() {
-        wallpaperType = "image";
-        wallpaperValue = null;
-        setDefaultThemeWallpaper();
-        saveAllSettings();
-    }
-    
-    function setTheme(theme, save = true) {
-        currentTheme = theme;
-        document.body.classList.remove("xp-theme", "mac-theme");
-        document.body.classList.add(theme === "xp" ? "xp-theme" : "mac-theme");
-        if (!wallpaperValue || wallpaperType === "image" && !wallpaperValue) setDefaultThemeWallpaper();
-        if (save) saveAllSettings();
-    }
-    
-    // ======================= 捷徑渲染 =======================
-    function getGroupedShortcutIds() {
-        const ids = new Set();
-        desktopGroups.forEach(g => g.memberIds.forEach(id => ids.add(id)));
-        return ids;
-    }
-
-    function renderDesktopIcons() {
-        const container = document.getElementById('iconsContainer');
-        if (!container) return;
-        container.innerHTML = '';
-        const groupedIds = getGroupedShortcutIds();
-
-        // 先渲染群組圖示
-        desktopGroups.forEach(group => {
-            const members = group.memberIds.map(id => desktopShortcuts.find(s => s.id === id)).filter(Boolean);
-            if (!members.length) return;
-            const groupDiv = document.createElement('div');
-            groupDiv.className = 'icon-group';
-            const previews = members.slice(0, 4).map(s => {
-                if (s.iconType === 'emoji') return `<div class="group-preview-icon" style="font-size:13px;">${s.icon}</div>`;
-                return `<div class="group-preview-icon"><img src="${s.icon}" onerror="this.style.display='none'"></div>`;
-            }).join('');
-            // 補足4格
-            let extra = '';
-            for (let i = members.length; i < 4; i++) extra += `<div class="group-preview-icon"></div>`;
-            groupDiv.innerHTML = `<div class="group-folder">${previews}${extra}</div><span>${escapeHtml(group.name)}</span>`;
-            groupDiv.addEventListener('click', (e) => { e.stopPropagation(); openGroupPopup(group, groupDiv); });
-            container.appendChild(groupDiv);
-        });
-
-        // 再渲染未歸組的捷徑
-        desktopShortcuts.forEach((shortcut, idx) => {
-            if (groupedIds.has(shortcut.id)) return;
-            const iconDiv = document.createElement('div');
-            iconDiv.className = 'icon';
-            iconDiv.setAttribute('draggable', 'true');
-            iconDiv.setAttribute('data-index', idx);
-            let innerIcon = '';
-            if (shortcut.iconType === 'emoji') {
-                innerIcon = `<div class="icon-img" style="font-size:52px; line-height:1;">${shortcut.icon || '📄'}</div>`;
-            } else {
-                innerIcon = `<div class="icon-img"><img src="${shortcut.icon}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'"></div>`;
-            }
-            iconDiv.innerHTML = innerIcon + `<span>${escapeHtml(shortcut.name)}</span>`;
-            iconDiv.addEventListener('click', (e) => { e.stopPropagation(); executeAction(shortcut); });
-            iconDiv.addEventListener('dragstart', handleDragStart);
-            iconDiv.addEventListener('dragover', handleDragOver);
-            iconDiv.addEventListener('drop', handleDrop);
-            iconDiv.addEventListener('dragend', handleDragEnd);
-            container.appendChild(iconDiv);
-        });
-    }
-
-    // ===== 群組彈窗 =====
-    function openGroupPopup(group, anchorEl) {
-        const popup = document.getElementById('groupPopup');
-        const overlay = document.getElementById('groupPopupOverlay');
-        const grid = document.getElementById('groupPopupGrid');
-        const titleEl = document.getElementById('groupPopupTitle');
-        titleEl.textContent = (group.emoji || '📂') + ' ' + group.name;
-        grid.innerHTML = '';
-        const members = group.memberIds.map(id => desktopShortcuts.find(s => s.id === id)).filter(Boolean);
-        members.forEach(s => {
-            const item = document.createElement('div');
-            item.className = 'popup-item';
-            let iconHtml = '';
-            if (s.iconType === 'emoji') {
-                iconHtml = `<div class="popup-icon">${s.icon}</div>`;
-            } else {
-                iconHtml = `<img src="${s.icon}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'">`;
-            }
-            item.innerHTML = iconHtml + `<span>${escapeHtml(s.name)}</span>`;
-            item.addEventListener('click', () => { executeAction(s); closeGroupPopup(); });
-            grid.appendChild(item);
-        });
-        overlay.style.display = 'block';
-        popup.style.display = 'block';
-        const rect = anchorEl.getBoundingClientRect();
-        const pw = Math.max(popup.offsetWidth, 240);
-        const ph = Math.max(popup.offsetHeight, 160);
-        let left = rect.left + rect.width / 2 - pw / 2;
-        let top = rect.top - ph - 12;
-        if (top < 10) top = rect.bottom + 10;
-        if (left < 10) left = 10;
-        if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
-        popup.style.left = left + 'px';
-        popup.style.top = top + 'px';
-    }
-    function closeGroupPopup() {
-        document.getElementById('groupPopup').style.display = 'none';
-        document.getElementById('groupPopupOverlay').style.display = 'none';
-    }
-
-    // ===== 群組管理 UI =====
-    function renderGroupManager() {
-        const container = document.getElementById('groupListContainer');
-        if (!container) return;
-        if (!desktopGroups.length) { container.innerHTML = "<div style='padding:8px;'>尚無群組，點擊新增</div>"; return; }
-        container.innerHTML = desktopGroups.map(g => {
-            const count = g.memberIds.length;
-            return `<div class="group-row">
-                <span style="font-size:20px;">${g.emoji || '📂'}</span>
-                <span>${escapeHtml(g.name)} <small style="color:#888;">(${count} 個捷徑)</small></span>
-                <div>
-                    <button class="edit-group" data-gid="${g.id}">✏️</button>
-                    <button class="del-group" data-gid="${g.id}">🗑️</button>
-                </div>
-            </div>`;
-        }).join('');
-        document.querySelectorAll('.edit-group').forEach(btn => btn.addEventListener('click', () => openGroupDialog(parseInt(btn.getAttribute('data-gid')))));
-        document.querySelectorAll('.del-group').forEach(btn => btn.addEventListener('click', () => deleteGroupById(parseInt(btn.getAttribute('data-gid')))));
-    }
-
-    function openGroupDialog(gid = null) {
-        editingGroupId = gid;
-        document.getElementById('groupDialogTitle').innerText = gid === null ? '📂 建立群組' : '✏️ 編輯群組';
-        let currentMembers = [];
-        if (gid !== null) {
-            const g = desktopGroups.find(g => g.id === gid);
-            if (g) {
-                document.getElementById('editGroupName').value = g.name;
-                document.getElementById('editGroupEmoji').value = g.emoji || '📂';
-                currentMembers = g.memberIds;
-            }
-        } else {
-            document.getElementById('editGroupName').value = '';
-            document.getElementById('editGroupEmoji').value = '📂';
-        }
-        // 渲染成員勾選框
-        const box = document.getElementById('groupMemberCheckboxes');
-        box.innerHTML = desktopShortcuts.map(s => {
-            const checked = currentMembers.includes(s.id) ? 'checked' : '';
-            const icon = s.iconType === 'emoji' ? s.icon : '🖼️';
-            return `<label style="display:flex;align-items:center;gap:8px;padding:4px;cursor:pointer;">
-                <input type="checkbox" class="group-member-cb" value="${s.id}" ${checked}>
-                <span style="font-size:18px;">${icon}</span> ${escapeHtml(s.name)}
-            </label>`;
-        }).join('');
-        openWindow('groupDialog');
-    }
-
-    function saveGroupFromDialog() {
-        const name = document.getElementById('editGroupName').value.trim();
-        const emoji = document.getElementById('editGroupEmoji').value.trim() || '📂';
-        if (!name) { alert('請填寫群組名稱'); return; }
-        const memberIds = [...document.querySelectorAll('.group-member-cb:checked')].map(cb => parseInt(cb.value));
-        if (!memberIds.length) { alert('請至少選擇一個捷徑'); return; }
-        if (editingGroupId === null) {
-            desktopGroups.push({ id: nextGroupId++, name, emoji, memberIds });
-        } else {
-            const idx = desktopGroups.findIndex(g => g.id === editingGroupId);
-            if (idx !== -1) desktopGroups[idx] = { ...desktopGroups[idx], name, emoji, memberIds };
-        }
-        closeWindow('groupDialog');
-        renderDesktopIcons(); renderGroupManager(); saveAllSettings();
-    }
-
-    function deleteGroupById(gid) {
-        if (confirm('刪除此群組？（捷徑本身不會刪除）')) {
-            desktopGroups = desktopGroups.filter(g => g.id !== gid);
-            renderDesktopIcons(); renderGroupManager(); saveAllSettings();
-        }
-    }
-
-    
-    function renderShortcutManager() {
-        const container = document.getElementById('shortcutListContainer');
-        if (!container) return;
-        if (!desktopShortcuts.length) { container.innerHTML = "<div style='padding:8px;'>尚無捷徑，點擊新增</div>"; return; }
-        container.innerHTML = desktopShortcuts.map(short => `
-            <div class="shortcut-row">
-                <span>${short.iconType === 'emoji' ? `<span style="font-size:24px;">${short.icon}</span>` : `<img src="${short.icon}" width="24">`} ${escapeHtml(short.name)}</span>
-                <div>
-                    <label style="font-size:12px;"><input type="checkbox" class="pin-checkbox" data-id="${short.id}" ${short.pinToTaskbar ? 'checked' : ''}> 工作列</label>
-                    <button class="edit-shortcut" data-id="${short.id}">✏️</button>
-                    <button class="del-shortcut" data-id="${short.id}">🗑️</button>
-                </div>
-            </div>
-        `).join('');
-        document.querySelectorAll('.edit-shortcut').forEach(btn => btn.addEventListener('click', (e) => openEditDialog(parseInt(btn.getAttribute('data-id')))));
-        document.querySelectorAll('.del-shortcut').forEach(btn => btn.addEventListener('click', (e) => deleteShortcutById(parseInt(btn.getAttribute('data-id')))));
-        document.querySelectorAll('.pin-checkbox').forEach(cb => cb.addEventListener('change', (e) => {
-            const id = parseInt(cb.getAttribute('data-id'));
-            const s = desktopShortcuts.find(s => s.id === id);
-            if (s) { s.pinToTaskbar = cb.checked; saveAllSettings(); renderQuickLaunch(); }
-        }));
-    }
-    
-    function renderQuickLaunch() {
-        const area = document.getElementById('quickLaunchArea');
-        if (!area) return;
-        area.innerHTML = '';
-        desktopShortcuts.filter(s => s.pinToTaskbar).forEach(short => {
-            const div = document.createElement('div');
-            div.className = 'quick-launch-item';
-            div.title = short.name;
-            if (short.iconType === 'emoji') {
-                div.innerHTML = `<span class="emoji-icon" style="font-size:24px;">${short.icon}</span>`;
-            } else {
-                div.innerHTML = `<img src="${short.icon}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'">`;
-            }
-            div.addEventListener('click', () => executeAction(short));
-            area.appendChild(div);
-        });
-    }
-    
-    function executeAction(shortcut) {
-        if (shortcut.actionType === "url") window.open(shortcut.actionValue, '_blank');
-        else if (shortcut.actionType === "function") { try { eval(shortcut.actionValue); } catch(e) { alert("執行錯誤"); } }
-    }
-    
-    function openEditDialog(id = null) {
-        editingShortcutId = id;
-        document.getElementById('dialogTitle').innerText = id === null ? "➕ 新增捷徑" : "✏️ 編輯捷徑";
-        const dialog = document.getElementById('shortcutDialog');
-        if (id !== null) {
-            const target = desktopShortcuts.find(s => s.id === id);
-            if (target) {
-                document.getElementById('editShortcutName').value = target.name;
-                document.getElementById('iconTypeSelect').value = target.iconType;
-                toggleIconFields(target.iconType);
-                if (target.iconType === 'emoji') {
-                    // 將現有 emoji 放入自訂欄位
-                    document.getElementById('customEmojiInput').value = target.icon;
-                } else {
-                    document.getElementById('editShortcutIconUrl').value = target.icon;
-                }
-                document.getElementById('editShortcutActionType').value = target.actionType;
-                document.getElementById('editShortcutTarget').value = target.actionValue;
-                document.getElementById('editShortcutPinTaskbar').checked = target.pinToTaskbar === true;
-            }
-        } else {
-            document.getElementById('editShortcutName').value = "";
-            document.getElementById('iconTypeSelect').value = "emoji";
-            toggleIconFields("emoji");
-            document.getElementById('customEmojiInput').value = "📁";
-            document.getElementById('editShortcutIconUrl').value = "";
-            document.getElementById('editShortcutActionType').value = "url";
-            document.getElementById('editShortcutTarget').value = "";
-            document.getElementById('editShortcutPinTaskbar').checked = false;
-        }
-        openWindow('shortcutDialog');
-    }
-    
-    function toggleIconFields(type) {
-        const emojiSec = document.getElementById('emojiSection');
-        const urlSec = document.getElementById('urlSection');
-        if (type === 'emoji') { emojiSec.style.display = 'block'; urlSec.style.display = 'none'; }
-        else { emojiSec.style.display = 'none'; urlSec.style.display = 'block'; }
-    }
-    
-    function saveShortcutFromDialog() {
-        const name = document.getElementById('editShortcutName').value.trim();
-        const iconType = document.getElementById('iconTypeSelect').value;
-        let iconValue = "";
-        if (iconType === 'emoji') {
-            let customEmoji = document.getElementById('customEmojiInput').value.trim();
-            if (customEmoji && customEmoji.length > 0) iconValue = customEmoji;
-            else iconValue = "📄";
-        } else {
-            iconValue = document.getElementById('editShortcutIconUrl').value.trim();
-            if (!iconValue) iconValue = "https://cdn-icons-png.flaticon.com/512/1828/1828884.png";
-        }
-        const actionType = document.getElementById('editShortcutActionType').value;
-        const target = document.getElementById('editShortcutTarget').value.trim();
-        const pin = document.getElementById('editShortcutPinTaskbar').checked;
-        if (!name || !target) { alert("請填寫名稱與目標"); return; }
-        if (editingShortcutId === null) {
-            desktopShortcuts.push({ id: nextShortcutId++, name, iconType, icon: iconValue, actionType, actionValue: target, pinToTaskbar: pin });
-        } else {
-            const idx = desktopShortcuts.findIndex(s => s.id === editingShortcutId);
-            if (idx !== -1) {
-                desktopShortcuts[idx] = { ...desktopShortcuts[idx], name, iconType, icon: iconValue, actionType, actionValue: target, pinToTaskbar: pin };
-            }
-        }
-        closeWindow('shortcutDialog');
-        renderDesktopIcons();
-        renderShortcutManager();
         renderQuickLaunch();
-        renderGroupManager();
-        saveAllSettings();
+      }
+    });
+  });
+}
+function renderQuickLaunch() {
+  var area = document.getElementById('quickLaunchArea');
+  if (!area) return;
+  area.innerHTML = '';
+  desktopShortcuts.filter(function (s) {
+    return s.pinToTaskbar;
+  }).forEach(function (short) {
+    var div = document.createElement('div');
+    div.className = 'quick-launch-item';
+    div.title = short.name;
+    if (short.iconType === 'emoji') {
+      div.innerHTML = "<span class=\"emoji-icon\" style=\"font-size:24px;\">".concat(short.icon, "</span>");
+    } else {
+      div.innerHTML = "<img src=\"".concat(short.icon, "\" onerror=\"this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'\">");
     }
-    
-    function deleteShortcutById(id) {
-        if (confirm("刪除此捷徑？")) {
-            desktopShortcuts = desktopShortcuts.filter(s => s.id !== id);
-            // 同時從所有群組中移除
-            desktopGroups.forEach(g => { g.memberIds = g.memberIds.filter(mid => mid !== id); });
-            renderDesktopIcons(); renderShortcutManager(); renderQuickLaunch(); renderGroupManager(); saveAllSettings();
-        }
+    div.addEventListener('click', function () {
+      return executeAction(short);
+    });
+    area.appendChild(div);
+  });
+}
+function executeAction(shortcut) {
+  if (shortcut.actionType === "url") window.open(shortcut.actionValue, '_blank');else if (shortcut.actionType === "function") {
+    try {
+      eval(shortcut.actionValue);
+    } catch (e) {
+      alert("執行錯誤");
     }
-    
-    // 拖拽排序
-    function handleDragStart(e) {
-        const target = e.target.closest('.icon');
-        if (!target) return;
-        dragSrcIndex = parseInt(target.getAttribute('data-index'));
-        e.dataTransfer.effectAllowed = 'move';
-        target.classList.add('dragging');
+  }
+}
+function openEditDialog() {
+  var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+  editingShortcutId = id;
+  document.getElementById('dialogTitle').innerText = id === null ? "➕ 新增捷徑" : "✏️ 編輯捷徑";
+  var dialog = document.getElementById('shortcutDialog');
+  if (id !== null) {
+    var target = desktopShortcuts.find(function (s) {
+      return s.id === id;
+    });
+    if (target) {
+      document.getElementById('editShortcutName').value = target.name;
+      document.getElementById('iconTypeSelect').value = target.iconType;
+      toggleIconFields(target.iconType);
+      if (target.iconType === 'emoji') {
+        document.getElementById('customEmojiInput').value = target.icon;
+      } else {
+        document.getElementById('editShortcutIconUrl').value = target.icon;
+      }
+      document.getElementById('editShortcutActionType').value = target.actionType;
+      document.getElementById('editShortcutTarget').value = target.actionValue;
+      document.getElementById('editShortcutPinTaskbar').checked = target.pinToTaskbar === true;
     }
-    function handleDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
-    function handleDrop(e) {
-        e.preventDefault();
-        const targetIcon = e.target.closest('.icon');
-        if (!targetIcon) return;
-        const destIndex = parseInt(targetIcon.getAttribute('data-index'));
-        if (dragSrcIndex !== null && dragSrcIndex !== destIndex) {
-            const moved = desktopShortcuts[dragSrcIndex];
-            desktopShortcuts.splice(dragSrcIndex, 1);
-            desktopShortcuts.splice(destIndex, 0, moved);
-            renderDesktopIcons(); renderShortcutManager(); renderQuickLaunch(); renderGroupManager(); saveAllSettings();
-        }
+  } else {
+    document.getElementById('editShortcutName').value = "";
+    document.getElementById('iconTypeSelect').value = "emoji";
+    toggleIconFields("emoji");
+    document.getElementById('customEmojiInput').value = "📁";
+    document.getElementById('editShortcutIconUrl').value = "";
+    document.getElementById('editShortcutActionType').value = "url";
+    document.getElementById('editShortcutTarget').value = "";
+    document.getElementById('editShortcutPinTaskbar').checked = false;
+  }
+  openWindow('shortcutDialog');
+}
+function toggleIconFields(type) {
+  var emojiSec = document.getElementById('emojiSection');
+  var urlSec = document.getElementById('urlSection');
+  if (type === 'emoji') {
+    emojiSec.style.display = 'block';
+    urlSec.style.display = 'none';
+  } else {
+    emojiSec.style.display = 'none';
+    urlSec.style.display = 'block';
+  }
+}
+function saveShortcutFromDialog() {
+  var name = document.getElementById('editShortcutName').value.trim();
+  var iconType = document.getElementById('iconTypeSelect').value;
+  var iconValue = "";
+  if (iconType === 'emoji') {
+    var customEmoji = document.getElementById('customEmojiInput').value.trim();
+    if (customEmoji && customEmoji.length > 0) iconValue = customEmoji;else iconValue = "📄";
+  } else {
+    iconValue = document.getElementById('editShortcutIconUrl').value.trim();
+    if (!iconValue) iconValue = "https://cdn-icons-png.flaticon.com/512/1828/1828884.png";
+  }
+  var actionType = document.getElementById('editShortcutActionType').value;
+  var target = document.getElementById('editShortcutTarget').value.trim();
+  var pin = document.getElementById('editShortcutPinTaskbar').checked;
+  if (!name || !target) {
+    alert("請填寫名稱與目標");
+    return;
+  }
+  if (editingShortcutId === null) {
+    desktopShortcuts.push({
+      id: nextShortcutId++,
+      name: name,
+      iconType: iconType,
+      icon: iconValue,
+      actionType: actionType,
+      actionValue: target,
+      pinToTaskbar: pin
+    });
+  } else {
+    var idx = desktopShortcuts.findIndex(function (s) {
+      return s.id === editingShortcutId;
+    });
+    if (idx !== -1) {
+      desktopShortcuts[idx] = _objectSpread(_objectSpread({}, desktopShortcuts[idx]), {}, {
+        name: name,
+        iconType: iconType,
+        icon: iconValue,
+        actionType: actionType,
+        actionValue: target,
+        pinToTaskbar: pin
+      });
     }
-    function handleDragEnd(e) { if(e.target.closest('.icon')) e.target.closest('.icon').classList.remove('dragging'); dragSrcIndex = null; }
-    
-    // GitHub 功能
-    async function fetchGitHubRepos(username) {
-        const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`無法取得 ${username}`);
-        const repos = await res.json();
-        return repos.map(r => r.name);
-    }
-    async function syncFromGitHub() {
-        try {
-            const list = await fetchGitHubRepos(currentGitHubUsername);
-            repoConfig.projects = list;
-            saveAllSettings();
-            renderRepos();
-            showStatus("✅ 同步完成");
-        } catch(e) { showStatus("❌ 同步失敗: " + e.message); }
-    }
-    function renderRepos() {
-        const container = document.getElementById('repo-list-content');
-        if (!container) return;
-        const projects = repoConfig.projects || [];
-        if (!projects.length) { container.innerHTML = '<div>尚無倉庫，請同步</div>'; return; }
-        const baseUrl = `https://${currentGitHubUsername}.github.io/`;
-        container.innerHTML = projects.map(repo => `<a href="${baseUrl}${repo}/" target="_blank" class="repo-item"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" width="30"><br>${escapeHtml(repo)}</a>`).join('');
-    }
-    function updateAccountDisplay() { document.getElementById('currentAccountDisplay').innerText = `👤 帳號: ${currentGitHubUsername}`; }
-    async function switchGitHubAccount(username) { currentGitHubUsername = username; await syncFromGitHub(); updateAccountDisplay(); saveAllSettings(); }
-    
-    // 開始選單
-    function buildStartMenu() {
-        const menu = document.getElementById('startMenu');
-        menu.innerHTML = `<div class="start-menu-item" onclick="openWindow('repo-window'); closeStartMenu();"><span>📁</span> GitHub 倉庫</div>
-                          <div class="start-menu-item" onclick="openWindow('settings-window'); closeStartMenu();"><span>⚙️</span> 系統設定</div><hr>`;
-        const groupedIds = getGroupedShortcutIds();
-
-        // 渲染群組（可折疊）
-        desktopGroups.forEach(group => {
-            const members = group.memberIds.map(id => desktopShortcuts.find(s => s.id === id)).filter(Boolean);
-            if (!members.length) return;
-            const gid = 'smg-' + group.id;
-            const groupItem = document.createElement('div');
-            groupItem.className = 'start-group-item';
-            groupItem.innerHTML = `
-                <div class="start-group-header" onclick="toggleStartGroup('${gid}')">
-                    <span style="font-size:18px;">${group.emoji || '📂'}</span>
-                    <span>${escapeHtml(group.name)}</span>
-                    <span class="start-group-arrow" id="arrow-${gid}">▶</span>
-                </div>
-                <div class="start-group-children" id="${gid}">
-                    ${members.map(s => `
-                        <div class="start-menu-item" onclick="executeStartMenuShortcut(${s.id})">
-                            <span style="font-size:18px;">${s.iconType === 'emoji' ? s.icon : '🖼️'}</span> ${escapeHtml(s.name)}
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-            menu.appendChild(groupItem);
-        });
-
-        // 渲染未歸組捷徑
-        desktopShortcuts.filter(s => !groupedIds.has(s.id)).forEach(short => {
-            const div = document.createElement('div');
-            div.className = 'start-menu-item';
-            div.innerHTML = `<span style="font-size:20px;">${short.iconType === 'emoji' ? short.icon : '🖼️'}</span> ${escapeHtml(short.name)}`;
-            div.onclick = () => { executeAction(short); closeStartMenu(); };
-            menu.appendChild(div);
-        });
-    }
-    function toggleStartGroup(gid) {
-        const children = document.getElementById(gid);
-        const arrow = document.getElementById('arrow-' + gid);
-        if (!children) return;
-        const isOpen = children.classList.toggle('open');
-        if (arrow) arrow.classList.toggle('open', isOpen);
-    }
-    function executeStartMenuShortcut(id) {
-        const s = desktopShortcuts.find(s => s.id === id);
-        if (s) { executeAction(s); closeStartMenu(); }
-    }
-    function toggleStartMenu() { const m = document.getElementById('startMenu'); if (m.style.display === 'block') m.style.display = 'none'; else { buildStartMenu(); m.style.display = 'block'; } }
-    function closeStartMenu() { document.getElementById('startMenu').style.display = 'none'; }
-    
-    // 匯入匯出
-    function exportFullConfig() {
-        const data = {
-            theme: currentTheme,
-            wallpaperType, wallpaperValue,
-            github: { username: currentGitHubUsername, repoConfig },
-            shortcuts: desktopShortcuts,
-            nextId: nextShortcutId,
-            groups: desktopGroups,
-            nextGroupId: nextGroupId
-        };
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
-        a.download = "dashboard_full.json";
-        a.click();
-    }
-    function importFullConfig() {
-        const file = document.getElementById('importFullFile').files[0];
-        if (!file) return alert("請選擇檔案");
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const data = JSON.parse(e.target.result);
-                if (data.theme) setTheme(data.theme, false);
-                if (data.wallpaperType && data.wallpaperValue) { wallpaperType = data.wallpaperType; wallpaperValue = data.wallpaperValue; applyWallpaperFromState(); }
-                if (data.github) { currentGitHubUsername = data.github.username; repoConfig = data.github.repoConfig; renderRepos(); updateAccountDisplay(); }
-                if (data.shortcuts) { desktopShortcuts = data.shortcuts; }
-                if (data.nextId) nextShortcutId = data.nextId;
-                if (data.groups && Array.isArray(data.groups)) { desktopGroups = data.groups; } else { desktopGroups = []; }
-                if (data.nextGroupId) nextGroupId = data.nextGroupId;
-                renderDesktopIcons(); renderShortcutManager(); renderQuickLaunch(); renderGroupManager();
-                saveAllSettings();
-                alert("匯入成功"); location.reload();
-            } catch(err) { alert("格式錯誤"); }
-        };
-        reader.readAsText(file);
-    }
-    
-    function showStatus(msg) { const div = document.getElementById('settingStatus'); if(div){ div.innerText=msg; setTimeout(()=> div.innerText='',3000); } }
-    function escapeHtml(str) { return String(str).replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
-    function openWindow(id) { const w = document.getElementById(id); if(w){ w.style.display='flex'; w.style.zIndex=100+Math.random()*100; } }
-    function closeWindow(id) { document.getElementById(id).style.display='none'; }
-    function updateClock() { document.getElementById('clock').innerText = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
-    function initDragWindows() { /* 簡易拖曳省略，但保留視窗移動能力 */ document.querySelectorAll('.window-header').forEach(h=>{ const w=h.parentElement; let drag=false,ox,oy; h.addEventListener('mousedown',e=>{ if(e.target.closest('.window-controls')) return; drag=true; const r=w.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; w.style.zIndex=1000; e.preventDefault(); }); window.addEventListener('mousemove',e=>{ if(drag){ w.style.left=(e.clientX-ox)+'px'; w.style.top=(e.clientY-oy)+'px'; } }); window.addEventListener('mouseup',()=>drag=false); }); }
-    
-    function bindEvents() {
-        document.getElementById('xpThemeBtn').onclick = () => setTheme("xp");
-        document.getElementById('macThemeBtn').onclick = () => setTheme("mac");
-        document.getElementById('applyWallpaperBtn').onclick = () => { const url = document.getElementById('wallpaperUrl').value.trim(); if(url) setImageWallpaper(url); };
-        document.getElementById('applySolidColorBtn').onclick = () => { const color = document.getElementById('solidColorPicker').value; setSolidColor(color); };
-        document.getElementById('resetWallpaperBtn').onclick = () => resetWallpaper();
-        document.getElementById('applyUsernameBtn').onclick = async () => { const name = document.getElementById('githubUsernameInput').value.trim(); if(name) await switchGitHubAccount(name); };
-        document.getElementById('manualSyncBtn').onclick = () => syncFromGitHub();
-        document.getElementById('newShortcutBtn').onclick = () => openEditDialog(null);
-        document.getElementById('saveShortcutBtn').onclick = () => saveShortcutFromDialog();
-        document.getElementById('newGroupBtn').onclick = () => openGroupDialog(null);
-        document.getElementById('saveGroupBtn').onclick = () => saveGroupFromDialog();
-        document.getElementById('start-btn').onclick = (e) => { e.stopPropagation(); toggleStartMenu(); };
-        document.addEventListener('click', (e) => { if(!e.target.closest('#start-btn') && !e.target.closest('.start-menu')) closeStartMenu(); });
-        document.getElementById('wallpaperUpload').addEventListener('change', (e) => { const file=e.target.files[0]; if(file && file.type.startsWith('image/')){ const reader=new FileReader(); reader.onload=ev=>setImageWallpaper(ev.target.result); reader.readAsDataURL(file); } });
-        document.getElementById('iconTypeSelect').addEventListener('change', (e) => toggleIconFields(e.target.value));
-        // emoji 點擊選取
-        document.querySelectorAll('.emoji-option').forEach(emojiSpan => {
-            emojiSpan.addEventListener('click', () => { document.getElementById('customEmojiInput').value = emojiSpan.innerText; });
-        });
-    }
-    
-    // 內嵌設定版本號，修改 BUNDLED_CONFIG 時請同步更新此值
-    const BUNDLED_VERSION = "v2025-04-21-2";
-
-    function applyConfig(data) {
-        if (data.theme) setTheme(data.theme, false);
-        if (data.wallpaperType) {
-            wallpaperType = data.wallpaperType;
-            wallpaperValue = data.wallpaperValue || null;
-            applyWallpaperFromState();
-        }
-        if (data.github) {
-            currentGitHubUsername = data.github.username;
-            repoConfig = data.github.repoConfig || { projects: [], githubUsername: currentGitHubUsername, userModified: false };
-            if (!repoConfig.projects) repoConfig.projects = [];
-        }
-        if (data.shortcuts && Array.isArray(data.shortcuts)) {
-            desktopShortcuts = data.shortcuts;
-        }
-        if (data.nextId) nextShortcutId = data.nextId;
-        if (data.groups && Array.isArray(data.groups)) {
-            desktopGroups = data.groups;
-        }
-        if (data.nextGroupId) nextGroupId = data.nextGroupId;
-    }
-
-    function init() {
-        const savedVersion = localStorage.getItem('dashboard_bundled_version');
-        const saved = localStorage.getItem('dashboard_full_config_v2');
-
-        if (saved && savedVersion === BUNDLED_VERSION) {
-            // 版本相符，使用 localStorage 的使用者設定
-            try {
-                const data = JSON.parse(saved);
-                applyConfig(data);
-            } catch(e) {
-                applyConfig(BUNDLED_CONFIG);
-            }
-        } else {
-            // 首次開啟，或內嵌設定已更新 → 強制套用 BUNDLED_CONFIG
-            applyConfig(BUNDLED_CONFIG);
-            localStorage.setItem('dashboard_bundled_version', BUNDLED_VERSION);
-            saveAllSettings();
-        }
-
-        if (!desktopShortcuts.length) { desktopShortcuts = defaultShortcuts; nextShortcutId = BUNDLED_CONFIG.nextId || 111; saveAllSettings(); }
-        renderDesktopIcons(); renderShortcutManager(); renderQuickLaunch(); renderGroupManager();
-        bindEvents(); initDragWindows(); updateClock(); setInterval(updateClock, 1000);
-        if (!repoConfig.projects.length) syncFromGitHub().catch(()=>{});
-        else renderRepos();
+  }
+  closeWindow('shortcutDialog');
+  renderDesktopIcons();
+  renderShortcutManager();
+  renderQuickLaunch();
+  renderGroupManager();
+  saveAllSettings();
+}
+function deleteShortcutById(id) {
+  if (confirm("刪除此捷徑？")) {
+    desktopShortcuts = desktopShortcuts.filter(function (s) {
+      return s.id !== id;
+    });
+    desktopGroups.forEach(function (g) {
+      g.memberIds = g.memberIds.filter(function (mid) {
+        return mid !== id;
+      });
+    });
+    renderDesktopIcons();
+    renderShortcutManager();
+    renderQuickLaunch();
+    renderGroupManager();
+    saveAllSettings();
+  }
+}
+function handleDragStart(e) {
+  var target = e.target.closest('.icon');
+  if (!target) return;
+  dragSrcIndex = parseInt(target.getAttribute('data-index'));
+  e.dataTransfer.effectAllowed = 'move';
+  target.classList.add('dragging');
+}
+function handleDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+}
+function handleDrop(e) {
+  e.preventDefault();
+  var targetIcon = e.target.closest('.icon');
+  if (!targetIcon) return;
+  var destIndex = parseInt(targetIcon.getAttribute('data-index'));
+  if (dragSrcIndex !== null && dragSrcIndex !== destIndex) {
+    var moved = desktopShortcuts[dragSrcIndex];
+    desktopShortcuts.splice(dragSrcIndex, 1);
+    desktopShortcuts.splice(destIndex, 0, moved);
+    renderDesktopIcons();
+    renderShortcutManager();
+    renderQuickLaunch();
+    renderGroupManager();
+    saveAllSettings();
+  }
+}
+function handleDragEnd(e) {
+  if (e.target.closest('.icon')) e.target.closest('.icon').classList.remove('dragging');
+  dragSrcIndex = null;
+}
+function fetchGitHubRepos(_x) {
+  return _fetchGitHubRepos.apply(this, arguments);
+}
+function _fetchGitHubRepos() {
+  _fetchGitHubRepos = _asyncToGenerator(_regenerator().m(function _callee2(username) {
+    var url, res, repos;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.n) {
+        case 0:
+          url = "https://api.github.com/users/".concat(encodeURIComponent(username), "/repos?per_page=100&sort=updated");
+          _context2.n = 1;
+          return fetch(url);
+        case 1:
+          res = _context2.v;
+          if (res.ok) {
+            _context2.n = 2;
+            break;
+          }
+          throw new Error("無法取得 ".concat(username));
+        case 2:
+          _context2.n = 3;
+          return res.json();
+        case 3:
+          repos = _context2.v;
+          return _context2.a(2, repos.map(function (r) {
+            return r.name;
+          }));
+      }
+    }, _callee2);
+  }));
+  return _fetchGitHubRepos.apply(this, arguments);
+}
+function syncFromGitHub() {
+  return _syncFromGitHub.apply(this, arguments);
+}
+function _syncFromGitHub() {
+  _syncFromGitHub = _asyncToGenerator(_regenerator().m(function _callee3() {
+    var list, _t;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.p = _context3.n) {
+        case 0:
+          _context3.p = 0;
+          _context3.n = 1;
+          return fetchGitHubRepos(currentGitHubUsername);
+        case 1:
+          list = _context3.v;
+          repoConfig.projects = list;
+          saveAllSettings();
+          renderRepos();
+          showStatus("✅ 同步完成");
+          _context3.n = 3;
+          break;
+        case 2:
+          _context3.p = 2;
+          _t = _context3.v;
+          showStatus("❌ 同步失敗: " + _t.message);
+        case 3:
+          return _context3.a(2);
+      }
+    }, _callee3, null, [[0, 2]]);
+  }));
+  return _syncFromGitHub.apply(this, arguments);
+}
+function renderRepos() {
+  var container = document.getElementById('repo-list-content');
+  if (!container) return;
+  var projects = repoConfig.projects || [];
+  if (!projects.length) {
+    container.innerHTML = '<div>尚無倉庫，請同步</div>';
+    return;
+  }
+  var baseUrl = "https://".concat(currentGitHubUsername, ".github.io/");
+  container.innerHTML = projects.map(function (repo) {
+    return "<a href=\"".concat(baseUrl).concat(repo, "/\" target=\"_blank\" class=\"repo-item\"><img src=\"https://cdn-icons-png.flaticon.com/512/25/25231.png\" width=\"30\"><br>").concat(escapeHtml(repo), "</a>");
+  }).join('');
+}
+function updateAccountDisplay() {
+  document.getElementById('currentAccountDisplay').innerText = "👤 帳號: ".concat(currentGitHubUsername);
+}
+function switchGitHubAccount(_x2) {
+  return _switchGitHubAccount.apply(this, arguments);
+}
+function _switchGitHubAccount() {
+  _switchGitHubAccount = _asyncToGenerator(_regenerator().m(function _callee4(username) {
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.n) {
+        case 0:
+          currentGitHubUsername = username;
+          _context4.n = 1;
+          return syncFromGitHub();
+        case 1:
+          updateAccountDisplay();
+          saveAllSettings();
+        case 2:
+          return _context4.a(2);
+      }
+    }, _callee4);
+  }));
+  return _switchGitHubAccount.apply(this, arguments);
+}
+function buildStartMenu() {
+  var menu = document.getElementById('startMenu');
+  menu.innerHTML = "<div class=\"start-menu-item\" onclick=\"openWindow('repo-window'); closeStartMenu();\"><span>📁</span> GitHub 倉庫</div>\n                          <div class=\"start-menu-item\" onclick=\"openWindow('settings-window'); closeStartMenu();\"><span>⚙️</span> 系統設定</div><hr>";
+  var groupedIds = getGroupedShortcutIds();
+  desktopGroups.forEach(function (group) {
+    var members = group.memberIds.map(function (id) {
+      return desktopShortcuts.find(function (s) {
+        return s.id === id;
+      });
+    }).filter(Boolean);
+    if (!members.length) return;
+    var gid = 'smg-' + group.id;
+    var groupItem = document.createElement('div');
+    groupItem.className = 'start-group-item';
+    groupItem.innerHTML = "\n                <div class=\"start-group-header\" onclick=\"toggleStartGroup('".concat(gid, "')\">\n                    <span style=\"font-size:18px;\">").concat(group.emoji || '📂', "</span>\n                    <span>").concat(escapeHtml(group.name), "</span>\n                    <span class=\"start-group-arrow\" id=\"arrow-").concat(gid, "\">▶</span>\n                </div>\n                <div class=\"start-group-children\" id=\"").concat(gid, "\">\n                    ").concat(members.map(function (s) {
+      return "\n                        <div class=\"start-menu-item\" onclick=\"executeStartMenuShortcut(".concat(s.id, ")\">\n                            <span style=\"font-size:18px;\">").concat(s.iconType === 'emoji' ? s.icon : '🖼️', "</span> ").concat(escapeHtml(s.name), "\n                        </div>\n                    ");
+    }).join(''), "\n                </div>\n            ");
+    menu.appendChild(groupItem);
+  });
+  desktopShortcuts.filter(function (s) {
+    return !groupedIds.has(s.id);
+  }).forEach(function (short) {
+    var div = document.createElement('div');
+    div.className = 'start-menu-item';
+    div.innerHTML = "<span style=\"font-size:20px;\">".concat(short.iconType === 'emoji' ? short.icon : '🖼️', "</span> ").concat(escapeHtml(short.name));
+    div.onclick = function () {
+      executeAction(short);
+      closeStartMenu();
+    };
+    menu.appendChild(div);
+  });
+}
+function toggleStartGroup(gid) {
+  var children = document.getElementById(gid);
+  var arrow = document.getElementById('arrow-' + gid);
+  if (!children) return;
+  var isOpen = children.classList.toggle('open');
+  if (arrow) arrow.classList.toggle('open', isOpen);
+}
+function executeStartMenuShortcut(id) {
+  var s = desktopShortcuts.find(function (s) {
+    return s.id === id;
+  });
+  if (s) {
+    executeAction(s);
+    closeStartMenu();
+  }
+}
+function toggleStartMenu() {
+  var m = document.getElementById('startMenu');
+  if (m.style.display === 'block') m.style.display = 'none';else {
+    buildStartMenu();
+    m.style.display = 'block';
+  }
+}
+function closeStartMenu() {
+  document.getElementById('startMenu').style.display = 'none';
+}
+function exportFullConfig() {
+  var data = {
+    theme: currentTheme,
+    wallpaperType: wallpaperType,
+    wallpaperValue: wallpaperValue,
+    github: {
+      username: currentGitHubUsername,
+      repoConfig: repoConfig
+    },
+    shortcuts: desktopShortcuts,
+    nextId: nextShortcutId,
+    groups: desktopGroups,
+    nextGroupId: nextGroupId
+  };
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json"
+  }));
+  a.download = "dashboard_full.json";
+  a.click();
+}
+function importFullConfig() {
+  var file = document.getElementById('importFullFile').files[0];
+  if (!file) return alert("請選擇檔案");
+  var reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (data.theme) setTheme(data.theme, false);
+      if (data.wallpaperType && data.wallpaperValue) {
+        wallpaperType = data.wallpaperType;
+        wallpaperValue = data.wallpaperValue;
+        applyWallpaperFromState();
+      }
+      if (data.github) {
+        currentGitHubUsername = data.github.username;
+        repoConfig = data.github.repoConfig;
+        renderRepos();
         updateAccountDisplay();
-        document.getElementById('githubUsernameInput').value = currentGitHubUsername;
-        document.getElementById('solidColorPicker').value = "#3a6ea5";
-        window.showAbout = () => alert("Mydesktop應用桌面V0\n2026年4月撰寫的一個簡單的桌面應用，可以在手機/平板與電腦使用\n如有需要也歡迎下載變更成個人設定，請加註引用來源即可");
+      }
+      if (data.shortcuts) {
+        desktopShortcuts = data.shortcuts;
+      }
+      if (data.nextId) nextShortcutId = data.nextId;
+      if (data.groups && Array.isArray(data.groups)) {
+        desktopGroups = data.groups;
+      } else {
+        desktopGroups = [];
+      }
+      if (data.nextGroupId) nextGroupId = data.nextGroupId;
+      renderDesktopIcons();
+      renderShortcutManager();
+      renderQuickLaunch();
+      renderGroupManager();
+      saveAllSettings();
+      alert("匯入成功");
+      location.reload();
+    } catch (err) {
+      alert("格式錯誤");
     }
-    init();
+  };
+  reader.readAsText(file);
+}
+function showStatus(msg) {
+  var div = document.getElementById('settingStatus');
+  if (div) {
+    div.innerText = msg;
+    setTimeout(function () {
+      return div.innerText = '';
+    }, 3000);
+  }
+}
+function escapeHtml(str) {
+  return String(str).replace(/[&<>]/g, function (m) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;'
+    }[m];
+  });
+}
+function openWindow(id) {
+  var w = document.getElementById(id);
+  if (w) {
+    w.style.display = 'flex';
+    w.style.zIndex = 100 + Math.random() * 100;
+  }
+}
+function closeWindow(id) {
+  document.getElementById(id).style.display = 'none';
+}
+function updateClock() {
+  document.getElementById('clock').innerText = new Date().toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+function initDragWindows() {
+  document.querySelectorAll('.window-header').forEach(function (h) {
+    var w = h.parentElement;
+    var drag = false,
+      ox,
+      oy;
+    h.addEventListener('mousedown', function (e) {
+      if (e.target.closest('.window-controls')) return;
+      drag = true;
+      var r = w.getBoundingClientRect();
+      ox = e.clientX - r.left;
+      oy = e.clientY - r.top;
+      w.style.zIndex = 1000;
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (drag) {
+        w.style.left = e.clientX - ox + 'px';
+        w.style.top = e.clientY - oy + 'px';
+      }
+    });
+    window.addEventListener('mouseup', function () {
+      return drag = false;
+    });
+  });
+}
+function bindEvents() {
+  document.getElementById('xpThemeBtn').onclick = function () {
+    return setTheme("xp");
+  };
+  document.getElementById('macThemeBtn').onclick = function () {
+    return setTheme("mac");
+  };
+  document.getElementById('applyWallpaperBtn').onclick = function () {
+    var url = document.getElementById('wallpaperUrl').value.trim();
+    if (url) setImageWallpaper(url);
+  };
+  document.getElementById('applySolidColorBtn').onclick = function () {
+    var color = document.getElementById('solidColorPicker').value;
+    setSolidColor(color);
+  };
+  document.getElementById('resetWallpaperBtn').onclick = function () {
+    return resetWallpaper();
+  };
+  document.getElementById('applyUsernameBtn').onclick = _asyncToGenerator(_regenerator().m(function _callee() {
+    var name;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          name = document.getElementById('githubUsernameInput').value.trim();
+          if (!name) {
+            _context.n = 1;
+            break;
+          }
+          _context.n = 1;
+          return switchGitHubAccount(name);
+        case 1:
+          return _context.a(2);
+      }
+    }, _callee);
+  }));
+  document.getElementById('manualSyncBtn').onclick = function () {
+    return syncFromGitHub();
+  };
+  document.getElementById('newShortcutBtn').onclick = function () {
+    return openEditDialog(null);
+  };
+  document.getElementById('saveShortcutBtn').onclick = function () {
+    return saveShortcutFromDialog();
+  };
+  document.getElementById('newGroupBtn').onclick = function () {
+    return openGroupDialog(null);
+  };
+  document.getElementById('saveGroupBtn').onclick = function () {
+    return saveGroupFromDialog();
+  };
+  document.getElementById('start-btn').onclick = function (e) {
+    e.stopPropagation();
+    toggleStartMenu();
+  };
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#start-btn') && !e.target.closest('.start-menu')) closeStartMenu();
+  });
+  document.getElementById('wallpaperUpload').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        return setImageWallpaper(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById('iconTypeSelect').addEventListener('change', function (e) {
+    return toggleIconFields(e.target.value);
+  });
+  document.querySelectorAll('.emoji-option').forEach(function (emojiSpan) {
+    emojiSpan.addEventListener('click', function () {
+      document.getElementById('customEmojiInput').value = emojiSpan.innerText;
+    });
+  });
+}
+var BUNDLED_VERSION = "v2025-04-21-2";
+function applyConfig(data) {
+  if (data.theme) setTheme(data.theme, false);
+  if (data.wallpaperType) {
+    wallpaperType = data.wallpaperType;
+    wallpaperValue = data.wallpaperValue || null;
+    applyWallpaperFromState();
+  }
+  if (data.github) {
+    currentGitHubUsername = data.github.username;
+    repoConfig = data.github.repoConfig || {
+      projects: [],
+      githubUsername: currentGitHubUsername,
+      userModified: false
+    };
+    if (!repoConfig.projects) repoConfig.projects = [];
+  }
+  if (data.shortcuts && Array.isArray(data.shortcuts)) {
+    desktopShortcuts = data.shortcuts;
+  }
+  if (data.nextId) nextShortcutId = data.nextId;
+  if (data.groups && Array.isArray(data.groups)) {
+    desktopGroups = data.groups;
+  }
+  if (data.nextGroupId) nextGroupId = data.nextGroupId;
+}
+function init() {
+  var savedVersion = localStorage.getItem('dashboard_bundled_version');
+  var saved = localStorage.getItem('dashboard_full_config_v2');
+  if (saved && savedVersion === BUNDLED_VERSION) {
+    try {
+      var data = JSON.parse(saved);
+      applyConfig(data);
+    } catch (e) {
+      applyConfig(BUNDLED_CONFIG);
+    }
+  } else {
+    applyConfig(BUNDLED_CONFIG);
+    localStorage.setItem('dashboard_bundled_version', BUNDLED_VERSION);
+    saveAllSettings();
+  }
+  if (!desktopShortcuts.length) {
+    desktopShortcuts = defaultShortcuts;
+    nextShortcutId = BUNDLED_CONFIG.nextId || 111;
+    saveAllSettings();
+  }
+  renderDesktopIcons();
+  renderShortcutManager();
+  renderQuickLaunch();
+  renderGroupManager();
+  bindEvents();
+  initDragWindows();
+  updateClock();
+  setInterval(updateClock, 1000);
+  if (!repoConfig.projects.length) syncFromGitHub().catch(function () {});else renderRepos();
+  updateAccountDisplay();
+  document.getElementById('githubUsernameInput').value = currentGitHubUsername;
+  document.getElementById('solidColorPicker').value = "#3a6ea5";
+  window.showAbout = function () {
+    return alert("Mydesktop應用桌面V0\n2026年4月撰寫的一個簡單的桌面應用，可以在手機/平板與電腦使用\n如有需要也歡迎下載變更成個人設定，請加註引用來源即可");
+  };
+}
+init();
 </script>
 
 
@@ -1451,41 +1953,65 @@
 <button id="pwaInstallBtn" type="button">📲 <span>安裝到裝置</span><span class="x" id="pwaInstallClose" title="關閉">✕</span></button>
 <div id="pwaIosTip">在 Safari 點選下方「分享」<b>⬆︎</b> 圖示<br>再選「加入主畫面」即可安裝<br><small>（點一下此提示可關閉）</small></div>
 <script>
-(function(){
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', function(){
-            navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('SW 註冊失敗', e); });
-        });
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function (e) {
+        console.warn('SW 註冊失敗', e);
+      });
+    });
+  }
+  var btn = document.getElementById('pwaInstallBtn');
+  var closeBtn = document.getElementById('pwaInstallClose');
+  var tip = document.getElementById('pwaIosTip');
+  var deferred = null;
+  var KEY = 'pwa_install_dismissed';
+  function safeGet() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
     }
-    var btn = document.getElementById('pwaInstallBtn');
-    var closeBtn = document.getElementById('pwaInstallClose');
-    var tip = document.getElementById('pwaIosTip');
-    var deferred = null;
-    var KEY = 'pwa_install_dismissed';
-    function safeGet(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
-    function safeSet(){ try { localStorage.setItem(KEY, '1'); } catch(e){} }
-    var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    if (standalone || safeGet()) return;
-
-    window.addEventListener('beforeinstallprompt', function(e){
-        e.preventDefault(); deferred = e; btn.style.display = 'flex';
-    });
-    window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; deferred = null; });
-
-    btn.addEventListener('click', function(){
-        if (deferred) {
-            deferred.prompt();
-            deferred.userChoice.then(function(){ deferred = null; btn.style.display = 'none'; });
-        } else if (isIOS) {
-            tip.style.display = 'block';
-        }
-    });
-    closeBtn.addEventListener('click', function(ev){ ev.stopPropagation(); btn.style.display = 'none'; tip.style.display = 'none'; safeSet(); });
-    tip.addEventListener('click', function(){ tip.style.display = 'none'; });
-
-    if (isIOS) btn.style.display = 'flex'; // iOS 沒有安裝事件，改顯示教學提示按鈕
+  }
+  function safeSet() {
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch (e) {}
+  }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  if (standalone || safeGet()) return;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    btn.style.display = 'flex';
+  });
+  window.addEventListener('appinstalled', function () {
+    btn.style.display = 'none';
+    deferred = null;
+  });
+  btn.addEventListener('click', function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function () {
+        deferred = null;
+        btn.style.display = 'none';
+      });
+    } else if (isIOS) {
+      tip.style.display = 'block';
+    }
+  });
+  closeBtn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    btn.style.display = 'none';
+    tip.style.display = 'none';
+    safeSet();
+  });
+  tip.addEventListener('click', function () {
+    tip.style.display = 'none';
+  });
+  if (isIOS) btn.style.display = 'flex';
 })();
 </script>
+
 </body></html>
